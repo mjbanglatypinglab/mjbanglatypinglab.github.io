@@ -78,8 +78,8 @@
 .game-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}.game-kicker{font-size:10px;letter-spacing:2px;color:#91e8ff;font-weight:900}.game-heading h2{font-size:clamp(23px,4vw,34px);margin:7px 0}.game-heading p{color:#d7e4ff;margin:0;line-height:1.65}.game-trophy{font-size:48px}
 .arena-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 16px}.arena-control{min-width:0}.arena-control label{display:block;font-size:12px;font-weight:800;color:#c9d8f6;margin:0 0 7px}.arena-control select{width:100%;min-height:43px;padding:9px 11px;border:1px solid #ffffff35;border-radius:10px;background:#182b50;color:#fff;font:inherit;font-size:13px;outline:none}.arena-control select:focus{border-color:#8fe8ff;box-shadow:0 0 0 3px #8fe8ff24}.arena-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:17px 0}.game-stats div{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:11px 7px;text-align:center}.game-stats b{display:block;font-size:clamp(19px,3vw,25px);color:#fff}.game-stats small{color:#c9d8f6;font-size:11px}
 .arena-progress-wrap{margin:15px 0 19px}.arena-progress-meta{display:flex;justify-content:space-between;gap:10px;color:#c9d8f6;font-size:11px;margin-bottom:7px}.arena-progress{height:7px;background:#ffffff20;border-radius:20px;overflow:hidden}.arena-progress span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#55d6ff,#a78bfa);transition:width .2s}
-.arena-playfield{background:#0813298c;border:1px solid #ffffff20;border-radius:18px;padding:clamp(14px,3vw,24px)}.arena-word-label{text-align:center;color:#9db4df;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}.game-word{font-size:clamp(27px,5vw,43px);font-weight:900;letter-spacing:1px;text-align:center;padding:18px 8px;color:#ffe58c;text-shadow:0 3px 15px #0005;overflow-wrap:anywhere;min-height:82px;display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:0;line-height:1.45}.arena-input-wrap{max-width:650px;margin:0 auto}.typing-game input{display:block;width:100%;box-sizing:border-box;padding:15px 18px;border-radius:12px;border:2px solid #9bb8ed;background:#f8fbff;color:#17213b;font-size:18px;text-align:center;outline:none}.typing-game input:focus{border-color:#ffe58c;box-shadow:0 0 0 4px #ffe58c30}.typing-game input:disabled{opacity:.72}.arena-input-hint{display:block;text-align:center;color:#aebfe0;font-size:10px;margin-top:7px}.game-actions{display:flex;justify-content:center;gap:10px;margin:17px 0 8px;flex-wrap:wrap}.game-actions button,.arena-result-actions button{border:0;border-radius:10px;padding:12px 20px;font-weight:850;background:linear-gradient(135deg,#ffdf75,#ffc64b);color:#17213b;cursor:pointer;box-shadow:0 5px 15px #0002}.game-actions button.secondary,.arena-result-actions button.secondary{background:#ffffff18;color:white;border:1px solid #ffffff45;box-shadow:none}.game-actions button:focus-visible,.arena-result-actions button:focus-visible{outline:3px solid #91e8ff;outline-offset:3px}.game-message{text-align:center;color:#dce8ff;margin:9px 0 0;min-height:24px;font-size:13px}
-.arena-result{margin-top:17px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#163c4c,#1d345e);border:1px solid #8be8d64a}.arena-result-head{display:flex;align-items:center;gap:12px}.arena-result-head>span{font-size:34px}.arena-result h3{margin:0 0 3px;font-size:20px}.arena-result p{margin:0;color:#c9d8f6;font-size:12px}.arena-result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:17px 0}.arena-result-grid div{padding:12px 5px;text-align:center;border-radius:11px;background:#ffffff12}.arena-result-grid b{display:block;font-size:23px}.arena-result-grid small{color:#c9d8f6}.arena-result-actions{display:flex;gap:9px;flex-wrap:wrap}.arena-share-link{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.arena-share-link input{flex:1;min-width:180px;padding:10px;border-radius:9px;border:1px solid #ffffff45;background:#081329;color:#fff;font-size:12px;text-align:left}.arena-share-link button{border:0;border-radius:9px;padding:10px 14px;background:#5ee0b5;color:#10243a;font-weight:800;cursor:pointer}
+.arena-playfield{background:#0813298c;border:1px solid #ffffff20;border-radius:18px;padding:clamp(14px,3vw,24px)}.arena-word-label{text-align:center;color:#9db4df;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}.game-word{font-size:clamp(27px,5vw,43px);font-weight:900;letter-spacing:1px;text-align:center;padding:18px 8px;color:#ffe58c;text-shadow:0 3px 15px #0005;overflow-wrap:anywhere;min-height:82px;display:grid;place-items:center}.arena-input-wrap{max-width:650px;margin:0 auto}.typing-game input{display:block;width:100%;box-sizing:border-box;padding:15px 18px;border-radius:12px;border:2px solid #9bb8ed;background:#f8fbff;color:#17213b;font-size:18px;text-align:center;outline:none}.typing-game input:focus{border-color:#ffe58c;box-shadow:0 0 0 4px #ffe58c30}.typing-game input:disabled{opacity:.72}.typing-game .game-word.classic,.typing-game input.classic{font-family:'SutonnyMJ','SutonnyOMJ',monospace}.arena-input-hint{display:block;text-align:center;color:#aebfe0;font-size:10px;margin-top:7px}.game-actions{display:flex;justify-content:center;gap:10px;margin:17px 0 8px;flex-wrap:wrap}.game-actions button,.arena-result-actions button{border:0;border-radius:10px;padding:12px 20px;font-weight:850;background:linear-gradient(135deg,#ffdf75,#ffc64b);color:#17213b;cursor:pointer;box-shadow:0 5px 15px #0002}.game-actions button.secondary,.arena-result-actions button.secondary{background:#ffffff18;color:white;border:1px solid #ffffff45;box-shadow:none}.game-actions button:focus-visible,.arena-result-actions button:focus-visible{outline:3px solid #91e8ff;outline-offset:3px}.game-message{text-align:center;color:#dce8ff;margin:9px 0 0;min-height:24px;font-size:13px}
+.arena-result{margin-top:17px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#163c4c,#1d345e);border:1px solid #8be8d64a}.arena-result-head{display:flex;align-items:center;gap:12px}.arena-result-head>span{font-size:34px}.arena-result h3{margin:0 0 3px;font-size:20px}.arena-result p{margin:0;color:#c9d8f6;font-size:12px}.arena-result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:17px 0}.arena-result-grid div{padding:12px 5px;text-align:center;border-radius:11px;background:#ffffff12}.arena-result-grid b{display:block;font-size:23px}.arena-result-grid small{color:#c9d8f6}.arena-result-actions{display:flex;gap:9px;flex-wrap:wrap}
 .arena-bottom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}.arena-info-card{padding:15px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff0d;min-width:0}.arena-info-card h3{font-size:15px;margin:0 0 10px}.arena-info-card p,.arena-info-card small{color:#c9d8f6;font-size:12px;line-height:1.55}.arena-challenge-track{height:7px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:12px 0 7px}.arena-challenge-track span{display:block;width:0;height:100%;background:#5ee0b5;border-radius:20px}.arena-record-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:12px;color:#d7e4ff}.arena-record-row:last-child{border:0}.arena-record-row b{color:#ffe58c}.arena-achievements{display:flex;flex-wrap:wrap;gap:7px}.arena-achievement{font-size:11px;padding:7px 9px;border-radius:20px;background:#174e47;color:#a9f5d7}.arena-achievement.locked{background:#ffffff12;color:#aab7d0}.arena-local-note{margin:0 0 7px}.arena-leaderboard{padding-left:22px;margin:7px 0;color:#e2eaff;font-size:12px;line-height:1.9}.arena-privacy{text-align:center;color:#aebfe0;font-size:10px;margin:17px 0 0}
 .arena-char-correct{color:#67e8b5}.arena-char-wrong{color:#ff7b8b;text-decoration:underline;text-decoration-thickness:2px}\n@media(max-width:760px){.arena-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.typing-game{padding:15px;border-radius:17px}.game-heading{align-items:flex-start}.game-trophy{font-size:34px}.arena-bottom-grid{grid-template-columns:1fr}.arena-result-grid{grid-template-columns:repeat(2,1fr)}.game-word{min-height:70px}.typing-game input{font-size:16px;padding:14px 10px}.game-actions button{flex:1;padding:11px 10px}.arena-controls{gap:9px}.arena-control select{font-size:12px;padding:8px}}
@@ -146,6 +146,13 @@
         <option value="bn">বাংলা</option>
       </select>
     </div>
+    <div class="arena-control" id="arenaTypingModeWrap" hidden>
+      <label for="arenaTypingMode">বাংলা টাইপিং পদ্ধতি</label>
+      <select id="arenaTypingMode">
+        <option value="unicode">ইউনিকোড</option>
+        <option value="classic">বিজয় ক্লাসিক (ANSI)</option>
+      </select>
+    </div>
     <div class="arena-control">
       <label for="arenaMode">গেম মোড</label>
       <select id="arenaMode">
@@ -204,7 +211,7 @@
     </div>
     <div class="game-actions">
       <button type="button" id="gameStart">▶ গেম শুরু করুন</button>
-      <button type="button" id="gameReset" class="secondary">↻ রিসেট</button><button type="button" id="gameFinish" class="secondary" disabled>■ শেষ করুন</button>
+      <button type="button" id="gameReset" class="secondary">↻ রিসেট</button>
     </div>
     <p class="game-message" id="gameMessage" aria-live="polite">ভাষা ও গেম মোড নির্বাচন করে গেম শুরু করুন।</p>
   </div>
@@ -219,9 +226,8 @@
     </div>
     <div class="arena-result-actions">
       <button type="button" id="gamePlayAgain">আবার খেলুন</button>
-      <button type="button" id="gameShare" class="secondary">ফলাফল শেয়ার করুন</button>
+      <button type="button" id="gameShare" class="secondary">ফলাফল কপি করুন</button>
     </div>
-    <div class="arena-share-link" id="arenaShareLink" hidden><input id="gameShareUrl" type="url" readonly aria-label="শেয়ার লিংক"><button type="button" id="gameCopyLink">লিংক কপি</button></div>
   </section>
 
   <div class="arena-bottom-grid">
@@ -921,21 +927,22 @@ let lessonFontSize=19;
  // TypeArena: bilingual, multi-mode typing game. All game data stays in this browser.
  const gameWordBanks={
   en:{
-   easy:"the and you are can book home tree sun moon fish bird water good happy play learn type fast blue green school friend".split(" "),
-   medium:"practice improve keyboard accuracy challenge browser digital learning creative journey future success focus skill progress".split(" "),
-   hard:"development opportunity responsibility communication extraordinary determination accessibility productivity achievement technology".split(" ")
+   easy:"the and you are can book home tree sun moon fish bird water good happy play learn type fast blue green school friend house apple table chair river light smile cloud music paper story clean smart quick bright kind small large open write read jump walk fresh quiet brave share build create dream family garden window yellow travel".split(" "),
+   medium:"practice improve keyboard accuracy challenge browser digital learning creative journey future success focus skill progress computer language typing education discover develop measure reliable active helpful careful effort knowledge memory culture science nature service teamwork planning result quality useful prepare improve solve connect manage explain develop explore".split(" "),
+   hard:"development opportunity responsibility communication extraordinary determination accessibility productivity achievement technology concentration consistency efficiency creativity independence collaboration infrastructure environment perseverance transformation analytical professional adaptability innovation sustainability coordination capability".split(" ")
   },
   bn:{
-   easy:"আমি তুমি সে তারা আমরা বাংলা দেশ বই ফুল ফল নদী পানি আকাশ আলো ভালো ঘর পথ কাজ সময় শিক্ষা".split(" "),
-   medium:"অনুশীলন দক্ষতা নির্ভুলতা কম্পিউটার বিদ্যালয় প্রযুক্তি সৃজনশীলতা অভিজ্ঞতা প্রতিযোগিতা উন্নয়ন স্বাধীনতা".split(" "),
-   hard:"আন্তর্জাতিক দায়িত্বশীলতা যোগাযোগব্যবস্থা আত্মবিশ্বাস প্রযুক্তিনির্ভরতা প্রাতিষ্ঠানিক কার্যকারিতা".split(" ")
+   easy:"আমি তুমি সে তারা আমরা বাংলা দেশ বই ফুল ফল নদী পানি আকাশ আলো ভালো ঘর পথ কাজ সময় শিক্ষা মানুষ বন্ধু সকাল বিকাল রাত দিন পাখি গাছ মাঠ মাটি হাসি সুখ শান্তি জীবন আশা খেলা গান ছবি কলম খাতা স্কুল বাড়ি গ্রাম শহর মেঘ বৃষ্টি রোদ চাঁদ তারা পাতা নদী সুর সকাল বিকেল".split(" "),
+   medium:"অনুশীলন দক্ষতা নির্ভুলতা কম্পিউটার বিদ্যালয় প্রযুক্তি সৃজনশীলতা অভিজ্ঞতা প্রতিযোগিতা উন্নয়ন স্বাধীনতা অধ্যবসায় পরিকল্পনা সহযোগিতা যোগাযোগ ব্যবস্থাপনা দায়িত্ব অর্জন মনোযোগ কর্মদক্ষতা উদ্যোগ সমস্যা সমাধান গবেষণা জ্ঞান বিজ্ঞান পরিবেশ সমাজ সংস্কৃতি অর্থনীতি নেতৃত্ব শিক্ষা প্রতিষ্ঠান অনলাইন নিরাপত্তা তথ্য সেবা ভবিষ্যৎ সম্ভাবনা সাফল্য প্রচেষ্টা প্রশিক্ষণ কার্যক্রম দক্ষতাবৃদ্ধি প্রস্তুতি".split(" "),
+   hard:"আন্তর্জাতিক দায়িত্বশীলতা যোগাযোগব্যবস্থা আত্মবিশ্বাস প্রযুক্তিনির্ভরতা প্রাতিষ্ঠানিক কার্যকারিতা কর্মসংস্থান প্রতিযোগিতামূলক অবকাঠামো জবাবদিহিমূলক অন্তর্ভুক্তিমূলক সৃজনশীলতাভিত্তিক স্বনির্ভরতা বহুমাত্রিক দক্ষতাবিকাশ তথ্যপ্রযুক্তিনির্ভর পরিবেশবান্ধব দীর্ঘমেয়াদী বাস্তবায়নযোগ্য সিদ্ধান্তগ্রহণ আন্তঃসম্পর্ক বিশ্লেষণাত্মক পেশাগত উৎকর্ষতা".split(" ")
   }
  };
  const gameEl=id=>$c(id);
- const gameState={running:false,remaining:60,initial:60,score:0,errors:0,typedChars:0,correctChars:0,lives:3,startedAt:0,elapsed:0,timer:null,targetWords:25,mode:'quick',language:'en',difficulty:'medium',lastWord:'',previousInput:''};
+ const gameState={running:false,remaining:60,initial:60,score:0,errors:0,typedChars:0,correctChars:0,lives:3,startedAt:0,elapsed:0,timer:null,targetWords:25,mode:'quick',language:'en',difficulty:'medium',keyboardMode:'unicode',lastWord:'',wordBag:[],currentUnicode:''};
  const gameBn=n=>bn(Math.max(0,Math.round(n)));
  const gameNormalize=t=>String(t||'').normalize('NFC').trim().toLocaleLowerCase();
- const gamePick=()=>{const bank=gameWordBanks[gameState.language][gameState.difficulty];let next=bank[Math.floor(Math.random()*bank.length)];if(bank.length>1)while(next===gameState.lastWord)next=bank[Math.floor(Math.random()*bank.length)];gameState.lastWord=next;return next;};
+ const gameShuffle=items=>{const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ const gamePick=()=>{const bank=gameWordBanks[gameState.language][gameState.difficulty];if(!gameState.wordBag.length){gameState.wordBag=gameShuffle(bank);if(gameState.wordBag.length>1&&gameState.wordBag[gameState.wordBag.length-1]===gameState.lastWord){const swap=gameState.wordBag.findIndex(w=>w!==gameState.lastWord);if(swap>0)[gameState.wordBag[0],gameState.wordBag[swap]]=[gameState.wordBag[swap],gameState.wordBag[0]];}}const next=gameState.wordBag.pop();gameState.lastWord=next;return next;};
  const gameElapsed=()=>gameState.running?Math.max(.1,(Date.now()-gameState.startedAt)/1000):Math.max(.1,gameState.elapsed||1);
  const gameWpm=()=>Math.round((gameState.correctChars/5)/(gameElapsed()/60));
  const gameAccuracy=()=>gameState.typedChars?Math.max(0,Math.round(gameState.correctChars/gameState.typedChars*100)):100;
@@ -958,7 +965,7 @@ let lessonFontSize=19;
   gameEl('gameWord').innerHTML='';
   target.forEach((ch,i)=>{const span=document.createElement('span');span.textContent=ch;span.className=i<typed.length?(typed[i]===ch?'arena-char-correct':'arena-char-wrong'):'';gameEl('gameWord').appendChild(span)});
  };
- const gameNext=()=>{const word=gamePick();gameEl('gameWord').dataset.target=word;gameEl('gameWord').textContent=word;gameEl('gameInput').value='';gameState.previousInput='';gameRenderPrompt();};
+ const gameNext=()=>{const word=gamePick();gameState.currentUnicode=word;let shown=word;if(gameState.language==='bn'&&gameState.keyboardMode==='classic'){if(typeof window.unicodeToBijoy!=='function')return false;try{shown=window.unicodeToBijoy(word);}catch(e){return false;}if(!shown)return false;}gameEl('gameWord').dataset.target=shown;gameEl('gameWord').textContent=shown;gameEl('gameWord').classList.toggle('classic',gameState.language==='bn'&&gameState.keyboardMode==='classic');gameEl('gameInput').classList.toggle('classic',gameState.language==='bn'&&gameState.keyboardMode==='classic');gameEl('gameInput').value='';gameRenderPrompt();return true;};
  const gameLoadRecords=()=>{try{return JSON.parse(localStorage.getItem('mjTypeArenaRecords')||'[]')}catch(e){return []}};
  const gameSaveRecords=records=>{try{localStorage.setItem('mjTypeArenaRecords',JSON.stringify(records.slice(0,10)))}catch(e){}};
  const gameRenderProfile=()=>{
@@ -973,7 +980,7 @@ let lessonFontSize=19;
   names.forEach((name,i)=>{const span=document.createElement('span');span.className='arena-achievement'+(earned[i]?'':' locked');span.textContent=earned[i]?name:'🔒 '+name.replace(/^[^ ]+ /,'');gameEl('arenaAchievements').appendChild(span)});
  };
  const gameDailyUpdate=(wpm,accuracy)=>{
-  const d=new Date(),today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),done=wpm>=25&&accuracy>=90;
+  const today=new Date().toISOString().slice(0,10),done=wpm>=25&&accuracy>=90;
   let saved='';try{saved=localStorage.getItem('mjTypeArenaDaily')||'';if(done)localStorage.setItem('mjTypeArenaDaily',today)}catch(e){}
   const complete=saved===today||done;
   gameEl('arenaDailyProgress').style.width=complete?'100%':'0%';
@@ -982,7 +989,7 @@ let lessonFontSize=19;
  const gameStop=(reason='সময় শেষ!')=>{
   if(!gameState.running)return;
   gameState.running=false;clearInterval(gameState.timer);gameState.elapsed=Math.max(1,(Date.now()-gameState.startedAt)/1000);
-  gameEl('gameInput').disabled=true;gameEl('gameFinish').disabled=true;gameUpdate();
+  gameEl('gameInput').disabled=true;gameUpdate();
   const wpm=gameWpm(),accuracy=gameAccuracy();
   gameEl('arenaResultTitle').textContent=reason==='লক্ষ্য পূরণ! ' ? 'চ্যালেঞ্জ সম্পন্ন!' : 'গেম শেষ!';
   gameEl('arenaResultMessage').textContent=reason+' আপনার ফলাফল সংরক্ষণ করা হয়েছে।';
@@ -993,7 +1000,7 @@ let lessonFontSize=19;
   gameEl('gameMessage').textContent=reason;
  };
  const gameConfigure=()=>{
-  const mode=gameEl('arenaMode').value;
+  const mode=gameEl('arenaMode').value;const isBangla=gameEl('arenaLanguage').value==='bn';gameEl('arenaTypingModeWrap').hidden=!isBangla;gameState.keyboardMode=isBangla?gameEl('arenaTypingMode').value:'unicode';gameEl('gameInputHint').textContent=gameState.keyboardMode==='classic'?'বিজয় ক্লাসিক (ANSI) চালু রেখে SutonnyMJ ফন্টে টাইপ করুন।':'শব্দটি সঠিক হলে পরের শব্দটি স্বয়ংক্রিয়ভাবে আসবে';gameEl('gameInput').classList.toggle('classic',isBangla&&gameState.keyboardMode==='classic');gameEl('gameWord').classList.toggle('classic',isBangla&&gameState.keyboardMode==='classic');if(isBangla&&gameState.keyboardMode==='classic'&&typeof window.unicodeToBijoy!=='function')gameEl('gameMessage').textContent='বিজয় রূপান্তর ব্যবস্থা লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে পেজ রিফ্রেশ করুন।';
   gameEl('arenaDurationWrap').hidden=mode==='words'||mode==='practice';
   gameEl('arenaWordCountWrap').hidden=mode!=='words';
   gameEl('gameTimeLabel').textContent=mode==='words'?'সময়':mode==='practice'?'অনুশীলন':'সেকেন্ড';
@@ -1001,12 +1008,12 @@ let lessonFontSize=19;
  };
  const gameStart=()=>{
   clearInterval(gameState.timer);
-  gameState.mode=gameEl('arenaMode').value;gameState.language=gameEl('arenaLanguage').value;gameState.difficulty=gameEl('arenaDifficulty').value;
+  gameState.mode=gameEl('arenaMode').value;gameState.language=gameEl('arenaLanguage').value;gameState.difficulty=gameEl('arenaDifficulty').value;gameState.keyboardMode=gameState.language==='bn'?gameEl('arenaTypingMode').value:'unicode';gameState.wordBag=[];
   gameState.initial=Number(gameEl('arenaDuration').value);gameState.remaining=gameState.initial;gameState.targetWords=Number(gameEl('arenaWordCount').value);
   gameState.score=0;gameState.errors=0;gameState.typedChars=0;gameState.correctChars=0;gameState.lives=3;gameState.lastWord='';gameState.elapsed=0;
   gameState.startedAt=Date.now();gameState.running=true;
-  gameEl('arenaResult').hidden=true;gameEl('arenaShareLink').hidden=true;gameEl('gameInput').disabled=false;gameEl('gameFinish').disabled=false;gameEl('gameMessage').textContent='শুরু হয়েছে! সঠিক শব্দ টাইপ করুন।';
-  gameNext();gameUpdate();gameEl('gameInput').focus();
+  gameEl('arenaResult').hidden=true;gameEl('gameInput').disabled=false;gameEl('gameMessage').textContent='শুরু হয়েছে! সঠিক শব্দ টাইপ করুন।';
+  if(gameState.language==='bn'&&gameState.keyboardMode==='classic'&&typeof window.unicodeToBijoy!=='function'){gameState.running=false;gameEl('gameInput').disabled=true;gameEl('gameMessage').textContent='বিজয় মোড চালু করা যায়নি: Bijoy converter লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে পেজ রিফ্রেশ করুন।';return;}if(!gameNext()){gameState.running=false;gameEl('gameInput').disabled=true;gameEl('gameMessage').textContent='শব্দ প্রস্তুত করা যায়নি। ইউনিকোড মোড ব্যবহার করুন বা পেজ রিফ্রেশ করুন।';return;}gameUpdate();gameEl('gameInput').focus();
   if(gameState.mode!=='practice')gameState.timer=setInterval(()=>{
    if(!gameState.running)return;
    if(gameState.mode!=='words'){gameState.remaining=Math.max(0,gameState.initial-Math.floor((Date.now()-gameState.startedAt)/1000));}
@@ -1015,19 +1022,19 @@ let lessonFontSize=19;
   },250);
  };
  const gameSubmitWrong=()=>{
-  gameState.errors++;gameState.lives--;gameState.previousInput='';
+  gameState.errors++;gameState.typedChars+=Array.from(gameEl('gameInput').value).length;gameState.lives--;
   gameEl('gameMessage').textContent=gameState.mode==='survival'?'ভুল হয়েছে! আর '+gameBn(gameState.lives)+'টি জীবন বাকি।':'শব্দটি মেলেনি। আবার চেষ্টা করুন।';
   gameEl('gameInput').value='';gameUpdate();
   if(gameState.mode==='survival'&&gameState.lives<=0)gameStop('সব জীবন শেষ!');
  };
  gameEl('arenaMode').addEventListener('change',gameConfigure);
- ['arenaLanguage','arenaDifficulty','arenaDuration','arenaWordCount'].forEach(id=>gameEl(id).addEventListener('change',()=>{if(!gameState.running)gameConfigure()}));
+ ['arenaLanguage','arenaDifficulty','arenaDuration','arenaWordCount','arenaTypingMode'].forEach(id=>gameEl(id).addEventListener('change',()=>{if(!gameState.running){gameState.wordBag=[];gameState.lastWord='';gameConfigure();}}));window.addEventListener('bijoy-converter-ready',()=>{if(!gameState.running)gameConfigure();});
  gameEl('gameStart').addEventListener('click',gameStart);
- gameEl('gameReset').addEventListener('click',()=>{clearInterval(gameState.timer);gameState.running=false;gameEl('gameInput').disabled=true;gameEl('gameInput').value='';gameEl('gameWord').textContent='READY?';gameEl('arenaResult').hidden=true;gameState.remaining=Number(gameEl('arenaDuration').value);gameState.score=0;gameState.errors=0;gameState.typedChars=0;gameState.correctChars=0;gameState.lives=3;gameState.elapsed=0;gameState.previousInput='';gameEl('gameFinish').disabled=true;gameUpdate();gameEl('gameMessage').textContent='রিসেট হয়েছে। আবার গেম শুরু করুন।'});
+ gameEl('gameReset').addEventListener('click',()=>{clearInterval(gameState.timer);gameState.running=false;gameEl('gameInput').disabled=true;gameEl('gameInput').value='';gameEl('gameWord').textContent='READY?';gameEl('arenaResult').hidden=true;gameState.remaining=Number(gameEl('arenaDuration').value);gameState.wordBag=[];gameState.lastWord='';gameEl('gameWord').classList.remove('classic');gameEl('gameInput').classList.remove('classic');gameState.score=0;gameState.errors=0;gameState.typedChars=0;gameState.correctChars=0;gameState.lives=3;gameState.elapsed=0;gameUpdate();gameEl('gameMessage').textContent='রিসেট হয়েছে। আবার গেম শুরু করুন।'});
  gameEl('gamePlayAgain').addEventListener('click',gameStart);
  gameEl('gameInput').addEventListener('input',()=>{
   if(!gameState.running)return;
-  const field=gameEl('gameInput'),typed=field.value,target=gameEl('gameWord').dataset.target||gameEl('gameWord').textContent;const nowLen=Array.from(typed).length,oldLen=Array.from(gameState.previousInput).length;if(nowLen>oldLen)gameState.typedChars+=nowLen-oldLen;gameState.previousInput=typed;gameUpdate();gameRenderPrompt();
+  const field=gameEl('gameInput'),typed=field.value,target=gameEl('gameWord').dataset.target||gameEl('gameWord').textContent;gameRenderPrompt();
   if(gameNormalize(typed)===gameNormalize(target)){
    gameState.typedChars+=Array.from(typed).length;gameState.correctChars+=Array.from(target).length;gameState.score++;
    gameEl('gameMessage').textContent='দারুণ! পরের শব্দটি টাইপ করুন।';
@@ -1036,41 +1043,11 @@ let lessonFontSize=19;
   }
  });
  gameEl('gameInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&gameState.running&&gameEl('gameInput').value.trim())gameSubmitWrong()});
- const gameMakeShareUrl=()=>{
-  const payload={v:1,wpm:gameEl('resultWpm').textContent,accuracy:gameEl('resultAccuracy').textContent,correct:gameEl('resultCorrect').textContent,errors:gameEl('resultErrors').textContent,language:gameState.language,mode:gameState.mode,date:new Date().toLocaleDateString()};
-  const url=new URL(window.location.href);url.hash='mjtypearena='+encodeURIComponent(JSON.stringify(payload));return url.href;
- };
  gameEl('gameShare').addEventListener('click',async()=>{
-  const link=gameMakeShareUrl(),summary='আমার TypeArena ফলাফল: '+gameEl('resultWpm').textContent+' WPM, Accuracy '+gameEl('resultAccuracy').textContent+'।';
-  gameEl('gameShareUrl').value=link;gameEl('arenaShareLink').hidden=false;
-  if(/^https?:$/.test(window.location.protocol)&&navigator.share){
-   try{await navigator.share({title:'আমার TypeArena ফলাফল',text:summary,url:link});gameEl('gameMessage').textContent='শেয়ার প্যানেল খোলা হয়েছে।';return}catch(e){if(e.name==='AbortError')return;}
-  }
-  try{await navigator.clipboard.writeText(link);gameEl('gameMessage').textContent='ফলাফলের শেয়ার লিংক কপি হয়েছে। চাইলে Facebook বা অন্য মাধ্যমে পেস্ট করুন।'}
-  catch(e){gameEl('gameMessage').textContent='নিচের বক্স থেকে লিংকটি কপি করুন।'}
+  const text='আমার TypeArena ফলাফল: '+gameEl('resultWpm').textContent+' WPM, Accuracy '+gameEl('resultAccuracy').textContent+'।';
+  try{await navigator.clipboard.writeText(text);gameEl('gameMessage').textContent='ফলাফল কপি হয়েছে।'}catch(e){gameEl('gameMessage').textContent=text}
  });
- gameEl('gameCopyLink').addEventListener('click',async()=>{
-  const field=gameEl('gameShareUrl');field.focus();field.select();
-  try{await navigator.clipboard.writeText(field.value);gameEl('gameMessage').textContent='শেয়ার লিংক কপি হয়েছে।'}
-  catch(e){gameEl('gameMessage').textContent='লিংকটি সিলেক্ট করা হয়েছে—কপি করুন।'}
- });
- gameEl('gameFinish').addEventListener('click',()=>gameStop('আপনি গেম শেষ করেছেন।'));
- // When a shared result link is opened, show the result on this same website.
- try{
-  const marker='#mjtypearena=';
-  if(window.location.hash.startsWith(marker)){
-   const shared=JSON.parse(decodeURIComponent(window.location.hash.slice(marker.length)));
-   if(shared&&shared.v===1){
-    gameEl('typingGame').hidden=false;gameEl('arenaResult').hidden=false;
-    gameEl('arenaResultTitle').textContent='শেয়ার করা ফলাফল';
-    gameEl('arenaResultMessage').textContent=(shared.language==='bn'?'বাংলা':'English')+' · '+(shared.date||'');
-    gameEl('resultWpm').textContent=shared.wpm||'০';gameEl('resultAccuracy').textContent=shared.accuracy||'০%';
-    gameEl('resultCorrect').textContent=shared.correct||'০';gameEl('resultErrors').textContent=shared.errors||'০';
-    gameEl('gameMessage').textContent='এটি একটি শেয়ার করা গেমের ফলাফল।';
-   }
-  }
- }catch(e){}
- gameEl('gameFinish').disabled=true;gameConfigure();gameUpdate();gameRenderProfile();gameDailyUpdate(0,0);
+ gameConfigure();gameUpdate();gameRenderProfile();gameDailyUpdate(0,0);
  renderCourseProgress();
 })();
 </script>
