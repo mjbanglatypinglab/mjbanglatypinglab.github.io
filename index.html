@@ -960,17 +960,21 @@ let lessonFontSize=19;
   gameEl('gameProgressLabel').textContent=gameState.mode==='words'?gameBn(gameState.score)+' / '+gameBn(gameState.targetWords)+' শব্দ':gameState.mode==='survival'?'অবশিষ্ট জীবন: '+gameBn(gameState.lives):gameState.mode==='practice'?'অনুশীলন সম্পন্ন: '+gameBn(gameState.score)+' শব্দ':'টাইপিং অগ্রগতি';
  };
  const gameSegments=text=>{try{return Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(text),x=>x.segment)}catch(e){return Array.from(text)}};
- const gameCountNewInput=(value,target)=>{
-  const prev=gameSegments(gameState.lastInputValue),now=gameSegments(value),goal=gameSegments(target);
-  let common=0;while(common<prev.length&&common<now.length&&prev[common]===now[common])common++;
-  const added=now.slice(common);
-  if(added.length){gameState.typedChars+=added.length;added.forEach((ch,i)=>{if(ch===goal[common+i])gameState.correctChars++;});}
-  gameState.lastInputValue=value;
+ const gameClusterKey=ch=>String(ch||'').normalize('NFC');
+ const gameCountAttempt=(value,target)=>{
+  const typed=gameSegments(value),goal=gameSegments(target);
+  gameState.typedChars+=typed.length;
+  typed.forEach((ch,i)=>{if(i<goal.length&&gameClusterKey(ch)===gameClusterKey(goal[i]))gameState.correctChars++;});
+  gameState.lastInputValue='';
  };
  const gameRenderPrompt=()=>{
   const target=gameSegments(gameEl('gameWord').dataset.target||gameEl('gameWord').textContent),typed=gameSegments(gameEl('gameInput').value);
   gameEl('gameWord').innerHTML='';
-  target.forEach((ch,i)=>{const span=document.createElement('span');span.textContent=ch;span.className=i<typed.length?(typed[i]===ch?'arena-char-correct':'arena-char-wrong'):'';gameEl('gameWord').appendChild(span)});
+  target.forEach((ch,i)=>{
+   const span=document.createElement('span');span.textContent=ch;
+   span.className=i<typed.length?(gameClusterKey(typed[i])===gameClusterKey(ch)?'arena-char-correct':'arena-char-wrong'):'';
+   gameEl('gameWord').appendChild(span);
+  });
  };
  const gameNext=()=>{const word=gamePick();gameState.currentUnicode=word;let shown=word;if(gameState.language==='bn'&&gameState.keyboardMode==='classic'){if(typeof window.unicodeToBijoy!=='function')return false;try{shown=window.unicodeToBijoy(word);}catch(e){return false;}if(!shown)return false;}gameEl('gameWord').dataset.target=shown;gameEl('gameWord').textContent=shown;gameEl('gameWord').classList.toggle('classic',gameState.language==='bn'&&gameState.keyboardMode==='classic');gameEl('gameInput').classList.toggle('classic',gameState.language==='bn'&&gameState.keyboardMode==='classic');gameEl('gameInput').value='';gameState.lastInputValue='';gameRenderPrompt();return true;};
  const gameLoadRecords=()=>{try{return JSON.parse(localStorage.getItem('mjTypeArenaRecords')||'[]')}catch(e){return []}};
@@ -1029,7 +1033,9 @@ let lessonFontSize=19;
   },250);
  };
  const gameSubmitWrong=()=>{
-  gameState.errors++;gameState.lives--;gameState.lastInputValue='';
+  const target=gameEl('gameWord').dataset.target||gameEl('gameWord').textContent;
+  gameCountAttempt(gameEl('gameInput').value,target);
+  gameState.errors++;gameState.lives--;
   gameEl('gameMessage').textContent=gameState.mode==='survival'?'ভুল হয়েছে! আর '+gameBn(gameState.lives)+'টি জীবন বাকি।':'শব্দটি মেলেনি। আবার চেষ্টা করুন।';
   gameEl('gameInput').value='';gameUpdate();
   if(gameState.mode==='survival'&&gameState.lives<=0)gameStop('সব জীবন শেষ!');
@@ -1042,9 +1048,9 @@ let lessonFontSize=19;
  gameEl('gameInput').addEventListener('input',()=>{
   if(!gameState.running)return;
   const field=gameEl('gameInput'),typed=field.value,target=gameEl('gameWord').dataset.target||gameEl('gameWord').textContent;
-  gameCountNewInput(typed,target);gameRenderPrompt();gameUpdate();
+  gameRenderPrompt();
   if(gameNormalize(typed)===gameNormalize(target)){
-   gameState.score++;
+   gameCountAttempt(typed,target);gameState.score++;gameUpdate();
    gameEl('gameMessage').textContent='দারুণ! পরের শব্দটি টাইপ করুন।';
    if(gameState.mode==='words'&&gameState.score>=gameState.targetWords){gameStop('লক্ষ্য পূরণ! ');return;}
    gameNext();gameUpdate();
