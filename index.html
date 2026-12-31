@@ -132,7 +132,129 @@
   <div class="game-heading">
     <div>
       <span class="game-kicker">PLAY · PRACTICE · IMPROVE</span>
-      <h2 id="playWithWordTitle">🎮 TypeArena — Play with Word</h2>
+      
+<style id="mj-phase2-style">
+.arena-visual{margin:10px auto 12px;max-width:760px;min-height:44px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px 16px;border:1px solid #dce9e4;border-radius:14px;background:linear-gradient(135deg,#f2fbf7,#f4f7ff);color:#174d42;font-weight:750;text-align:center;font-size:clamp(15px,2.3vw,20px)}
+.arena-visual .choice{display:inline-block;padding:5px 10px;border-radius:9px;background:#fff;border:1px solid #cbded5;font-size:13px}
+.arena-visual .choice.target{background:#dff7eb;border-color:#7bc9a8}
+.arena-playfield.game-falling #gameWord{animation:wordDrop 2.8s ease-in infinite alternate}
+.arena-playfield.game-bomb #gameVisual{animation:bombPulse .8s ease-in-out infinite alternate}
+.arena-playfield.game-balloon #gameWord{animation:balloonFloat 1.1s ease-in-out infinite alternate}
+.arena-playfield.game-race #gameWord{color:#2453b8}
+@keyframes wordDrop{from{transform:translateY(-7px)}to{transform:translateY(13px)}}
+@keyframes bombPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes balloonFloat{from{transform:translateY(3px) scale(.98)}to{transform:translateY(-5px) scale(1.03)}}
+.arena-playfield.game-falling #gameVisual{background:linear-gradient(180deg,#e8f4ff,#fff);border-color:#b9d9f3}
+.arena-playfield.game-bomb #gameVisual{background:#fff1ed;border-color:#ffc6b7;color:#a33420}
+.arena-playfield.game-balloon #gameVisual{background:#fff0f7;border-color:#f4c5df}
+.arena-playfield.game-race #gameVisual{background:#eef3ff;border-color:#c5d1ff}
+</style>
+<style id="mj-game-hub-style">
+#mjGameHub{--gh-ink:#14243a;--gh-muted:#64748b;--gh-line:#e5edf4;--gh-green:#087f63;--gh-mint:#e9f8f2;--gh-blue:#315bd8;margin:26px 0 22px;color:var(--gh-ink)}
+#mjGameHub *{box-sizing:border-box}
+.gh-hero{position:relative;overflow:hidden;padding:26px;border-radius:23px;background:linear-gradient(120deg,#102d45 0%,#145c58 58%,#16866d 100%);color:#fff;box-shadow:0 14px 35px #0d584322}
+.gh-hero:after{content:"⌨";position:absolute;right:22px;bottom:-36px;font-size:150px;opacity:.10;transform:rotate(-12deg)}
+.gh-kicker{font-size:11px;letter-spacing:.16em;font-weight:850;color:#a9f2d8}
+.gh-hero h2{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:9px 0}
+.gh-hero p{max-width:650px;color:#d9f2eb;margin:0;line-height:1.7;font-size:14px}
+.gh-hero-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.gh-hero-chip{border:1px solid #ffffff40;background:#ffffff15;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:750}
+.gh-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:14px 0}
+.gh-metric{background:#fff;border:1px solid var(--gh-line);border-radius:15px;padding:14px;box-shadow:0 4px 16px #1b365006}
+.gh-metric b{display:block;font-size:23px;color:var(--gh-green);font-variant-numeric:tabular-nums}.gh-metric span{font-size:11px;color:var(--gh-muted);font-weight:700}
+.gh-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.gh-search{flex:1 1 230px;min-width:0;padding:12px 14px;border:1px solid var(--gh-line);border-radius:12px;background:#fff;font:inherit;outline:none}
+.gh-search:focus{border-color:var(--gh-green);box-shadow:0 0 0 3px #087f6315}
+.gh-filter{padding:11px 13px;border:1px solid var(--gh-line);border-radius:12px;background:#fff;color:var(--gh-ink);font:inherit;max-width:100%}
+.gh-cats{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;margin-bottom:10px;scrollbar-width:thin}
+.gh-cat{white-space:nowrap;border:1px solid var(--gh-line);background:#fff;border-radius:99px;padding:8px 12px;color:#526176;font:700 12px inherit;cursor:pointer}
+.gh-cat.active{background:var(--gh-green);border-color:var(--gh-green);color:#fff}
+.gh-section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:16px 2px 10px}
+.gh-section-head h3{margin:0;font-size:18px}.gh-section-head small{color:var(--gh-muted)}
+.gh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.gh-card{min-width:0;position:relative;text-align:left;background:#fff;border:1px solid var(--gh-line);border-radius:15px;padding:14px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;color:var(--gh-ink)}
+.gh-card:hover{transform:translateY(-2px);border-color:#a8d9c9;box-shadow:0 9px 22px #0b735d12}
+.gh-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gh-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:var(--gh-mint);font-size:20px}
+.gh-number{font-size:10px;color:#8290a2;font-weight:800}
+.gh-card h4{font-size:14px;margin:11px 0 4px;line-height:1.4}
+.gh-card p{font-size:11px;color:var(--gh-muted);margin:0;line-height:1.5;min-height:33px}
+.gh-card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:9px;border-top:1px solid #f0f3f7}
+.gh-tag{font-size:10px;color:#547467;background:#f0f8f4;padding:4px 7px;border-radius:7px;font-weight:750}
+.gh-play{font-size:11px;font-weight:850;color:var(--gh-green)}
+.gh-empty{display:none;padding:25px;text-align:center;border:1px dashed #cbd7e4;border-radius:14px;color:var(--gh-muted);background:#fff}
+.arena-pop{animation:arenaPop .35s ease-out}@keyframes arenaPop{0%{transform:scale(.82);opacity:.35}100%{transform:scale(1);opacity:1}}.gh-note{margin-top:13px;padding:12px 14px;background:#f3f7fb;border:1px solid var(--gh-line);border-radius:12px;color:#58687b;font-size:11px;line-height:1.65}
+@media(max-width:760px){.gh-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-hero{padding:20px}.gh-card{padding:12px}}
+@media(max-width:420px){.gh-grid{grid-template-columns:1fr}.gh-card p{min-height:0}}
+</style>
+
+<section id="mjGameHub" aria-labelledby="ghTitle">
+ <div class="gh-hero">
+  <div class="gh-kicker">PLAY · PRACTICE · IMPROVE</div>
+  <h2 id="ghTitle">TypeArena — ৯৫টি টাইপিং গেমের জগৎ</h2>
+  <p>বাংলা ও ইংরেজি টাইপিং অনুশীলন করুন মজার চ্যালেঞ্জের মাধ্যমে। নিজের গতি, নির্ভুলতা ও ধারাবাহিকতা বাড়ান প্রতিদিন।</p>
+  <div class="gh-hero-row"><span class="gh-hero-chip">🎮 ৯৫টি গেম আইডিয়া</span><span class="gh-hero-chip">🌐 বাংলা + English</span><span class="gh-hero-chip">📱 Mobile Friendly</span></div>
+ </div>
+ <div class="gh-overview">
+  <div class="gh-metric"><b>৯৫</b><span>মোট গেম</span></div>
+  <div class="gh-metric"><b>৮</b><span>গেম ক্যাটাগরি</span></div>
+  <div class="gh-metric"><b id="ghVisible">৯৫</b><span>দেখানো হচ্ছে</span></div>
+  <div class="gh-metric"><b>∞</b><span>অনুশীলনের সুযোগ</span></div>
+ </div>
+ <div class="gh-toolbar">
+  <input class="gh-search" id="ghSearch" type="search" placeholder="🔎 গেমের নাম লিখে খুঁজুন..." aria-label="গেম খুঁজুন">
+  <select class="gh-filter" id="ghSort" aria-label="গেম সাজান"><option value="default">ডিফল্ট ক্রম</option><option value="az">নাম অনুযায়ী A–Z</option><option value="za">নাম অনুযায়ী Z–A</option></select>
+ </div>
+ <div class="gh-cats" id="ghCats" aria-label="গেম ক্যাটাগরি"></div>
+ <div class="gh-section-head"><h3 id="ghListTitle">সব গেম</h3><small id="ghCount">৯৫টি গেম</small></div>
+ <div class="gh-grid" id="ghGrid"></div>
+ <div class="gh-empty" id="ghEmpty">কোনো গেম পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</div>
+ <div class="gh-note">প্রথম ১৫টি Basic Typing গেমে আলাদা চ্যালেঞ্জ নির্দেশনা, ভিজ্যুয়াল প্যানেল, মেমোরি মাস্কিং, Missing Letters, Math ও গেমভিত্তিক ফিডব্যাক যুক্ত করা হয়েছে। বাকি গেমগুলো পর্যায়ক্রমে বাস্তবায়নাধীন।</div>
+</section>
+<script id="mj-game-hub-script">
+(()=>{
+ const data = [{"name": "Typing Speed Challenge", "category": "Basic Typing"}, {"name": "Falling Words", "category": "Basic Typing"}, {"name": "Typing Race", "category": "Basic Typing"}, {"name": "Word Hunter", "category": "Basic Typing"}, {"name": "Word Bomb", "category": "Basic Typing"}, {"name": "Balloon Pop", "category": "Basic Typing"}, {"name": "Typing Ninja", "category": "Basic Typing"}, {"name": "Memory Typing", "category": "Basic Typing"}, {"name": "Sentence Challenge", "category": "Basic Typing"}, {"name": "Missing Letters", "category": "Basic Typing"}, {"name": "Keyboard Master", "category": "Basic Typing"}, {"name": "Spelling Challenge", "category": "Basic Typing"}, {"name": "Math Typing", "category": "Basic Typing"}, {"name": "Typing Treasure Hunt", "category": "Basic Typing"}, {"name": "Accuracy Master", "category": "Basic Typing"}, {"name": "Typing Adventure", "category": "Adventure & Mission"}, {"name": "Typing Quest", "category": "Adventure & Mission"}, {"name": "Escape Room Typing", "category": "Adventure & Mission"}, {"name": "Treasure Unlock", "category": "Adventure & Mission"}, {"name": "Island Explorer", "category": "Adventure & Mission"}, {"name": "Space Explorer", "category": "Adventure & Mission"}, {"name": "Jungle Mission", "category": "Adventure & Mission"}, {"name": "Castle Defender", "category": "Adventure & Mission"}, {"name": "Mystery Solver", "category": "Adventure & Mission"}, {"name": "Level Up Journey", "category": "Adventure & Mission"}, {"name": "60 Second Rush", "category": "Speed & Reflex"}, {"name": "10 Second Challenge", "category": "Speed & Reflex"}, {"name": "Lightning Typing", "category": "Speed & Reflex"}, {"name": "Rapid Fire Words", "category": "Speed & Reflex"}, {"name": "One Key Challenge", "category": "Speed & Reflex"}, {"name": "Reaction Test", "category": "Speed & Reflex"}, {"name": "Speed Ladder", "category": "Speed & Reflex"}, {"name": "Combo Typing", "category": "Speed & Reflex"}, {"name": "Perfect Streak", "category": "Speed & Reflex"}, {"name": "Sudden Death", "category": "Speed & Reflex"}, {"name": "Word Scramble", "category": "Puzzle & Brain"}, {"name": "Crossword Typing", "category": "Puzzle & Brain"}, {"name": "Word Riddle", "category": "Puzzle & Brain"}, {"name": "Anagram Master", "category": "Puzzle & Brain"}, {"name": "Word Chain", "category": "Puzzle & Brain"}, {"name": "Missing Word", "category": "Puzzle & Brain"}, {"name": "Word Match", "category": "Puzzle & Brain"}, {"name": "Odd Word Out", "category": "Puzzle & Brain"}, {"name": "Reverse Typing", "category": "Puzzle & Brain"}, {"name": "Secret Code", "category": "Puzzle & Brain"}, {"name": "Emoji Typing", "category": "Fun & Entertainment"}, {"name": "Funny Words", "category": "Fun & Entertainment"}, {"name": "Animal Typing", "category": "Fun & Entertainment"}, {"name": "Food Typing", "category": "Fun & Entertainment"}, {"name": "Movie Dialogue Typing", "category": "Fun & Entertainment"}, {"name": "Tongue Twister", "category": "Fun & Entertainment"}, {"name": "Funny Sentence Race", "category": "Fun & Entertainment"}, {"name": "Color Typing", "category": "Fun & Entertainment"}, {"name": "Emoji Reaction Race", "category": "Fun & Entertainment"}, {"name": "Random Word Party", "category": "Fun & Entertainment"}, {"name": "Bangla Vocabulary", "category": "Educational"}, {"name": "English Vocabulary", "category": "Educational"}, {"name": "Bangladesh GK Typing", "category": "Educational"}, {"name": "World GK Typing", "category": "Educational"}, {"name": "Science Typing", "category": "Educational"}, {"name": "History Typing", "category": "Educational"}, {"name": "Geography Typing", "category": "Educational"}, {"name": "Grammar Challenge", "category": "Educational"}, {"name": "Synonym Challenge", "category": "Educational"}, {"name": "Antonym Challenge", "category": "Educational"}, {"name": "Pixel Typing", "category": "Visual & Creative"}, {"name": "Typing Painter", "category": "Visual & Creative"}, {"name": "Rhythm Typing", "category": "Visual & Creative"}, {"name": "Typing Music Maker", "category": "Visual & Creative"}, {"name": "Shape Typing", "category": "Visual & Creative"}, {"name": "Color Builder", "category": "Visual & Creative"}, {"name": "Typing Animation", "category": "Visual & Creative"}, {"name": "Word Garden", "category": "Visual & Creative"}, {"name": "Typing Aquarium", "category": "Visual & Creative"}, {"name": "Typing City Builder", "category": "Visual & Creative"}, {"name": "Boss Battle Typing", "category": "Competitive & Special"}, {"name": "Typing Tournament", "category": "Competitive & Special"}, {"name": "Daily Challenge", "category": "Competitive & Special"}, {"name": "Weekly Championship", "category": "Competitive & Special"}, {"name": "Typing Marathon", "category": "Competitive & Special"}, {"name": "Survival Typing", "category": "Competitive & Special"}, {"name": "Score Attack", "category": "Competitive & Special"}, {"name": "Target WPM", "category": "Competitive & Special"}, {"name": "Accuracy Tournament", "category": "Competitive & Special"}, {"name": "Time Attack", "category": "Competitive & Special"}, {"name": "Number Ninja", "category": "Competitive & Special"}, {"name": "Symbol Master", "category": "Competitive & Special"}, {"name": "Capital Letter Challenge", "category": "Competitive & Special"}, {"name": "Punctuation Master", "category": "Competitive & Special"}, {"name": "Code Typing", "category": "Competitive & Special"}, {"name": "Paragraph Challenge", "category": "Competitive & Special"}, {"name": "Blind Typing", "category": "Competitive & Special"}, {"name": "Keyboard Maze", "category": "Competitive & Special"}, {"name": "Word Rain", "category": "Competitive & Special"}, {"name": "Typing Planet", "category": "Competitive & Special"}];
+ const icons={"Basic Typing":"⌨️","Adventure & Mission":"🧭","Speed & Reflex":"⚡","Puzzle & Brain":"🧩","Fun & Entertainment":"🎉","Educational":"📚","Visual & Creative":"🎨","Competitive & Special":"🏆"};
+ const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[+d]);
+ const cats=["সব গেম",...Object.keys(icons)];
+ let active="সব গেম";
+ const grid=document.getElementById("ghGrid"),search=document.getElementById("ghSearch"),sort=document.getElementById("ghSort");
+ const catsEl=document.getElementById("ghCats");
+ cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="gh-cat"+(c===active?" active":"");b.textContent=c;b.addEventListener("click",()=>{active=c;catsEl.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render()});catsEl.appendChild(b)});
+ function render(){
+  let q=search.value.trim().toLowerCase();
+  let list=data.map((g,i)=>({...g,num:i+1})).filter(g=>(active==="সব গেম"||g.category===active)&&g.name.toLowerCase().includes(q));
+  if(sort.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort.value==="za")list.sort((a,b)=>b.name.localeCompare(a.name));
+  grid.innerHTML="";
+  list.forEach(g=>{
+   const card=document.createElement("button");card.type="button";card.className="gh-card";
+   card.innerHTML=`<div class="gh-card-top"><span class="gh-icon">${icons[g.category]||"🎮"}</span><span class="gh-number">GAME ${bn(g.num)}</span></div><h4></h4><p></p><div class="gh-card-foot"><span class="gh-tag"></span><span class="gh-play">PLAY →</span></div>`;
+   card.querySelector("h4").textContent=g.name;
+   card.querySelector("p").textContent=g.category+" · টাইপিং চ্যালেঞ্জ";
+   card.querySelector(".gh-tag").textContent=g.category;
+   card.addEventListener("click",()=>{
+    window.mjSelectedGame=g.name;
+    const title=document.getElementById("playWithWordTitle");
+    if(title)title.textContent="🎮 "+g.name+" — TypeArena";
+    const startBtn=document.getElementById("gameStart"); if(startBtn)startBtn.textContent="▶ "+g.name+" শুরু করুন";
+    const msg=document.getElementById("gameMessage");
+    if(msg)msg.textContent="নির্বাচিত গেম: "+g.name+"। বর্তমান TypeArena ইঞ্জিনে অনুশীলন শুরু করুন।";
+    const arena=document.getElementById("playWithWordTitle");
+    if(arena)arena.scrollIntoView({behavior:"smooth",block:"start"});
+   });
+   grid.appendChild(card);
+  });
+  document.getElementById("ghVisible").textContent=bn(list.length);
+  document.getElementById("ghCount").textContent=bn(list.length)+"টি গেম";
+  document.getElementById("ghListTitle").textContent=active==="সব গেম"?"সব গেম":active;
+  document.getElementById("ghEmpty").style.display=list.length?"none":"block";
+ }
+ search.addEventListener("input",render);sort.addEventListener("change",render);render();
+})();
+</script>
+
+<h2 id="playWithWordTitle">🎮 TypeArena — Play with Word</h2>
       <p>বাংলা ও ইংরেজি টাইপিং গেম খেলুন, নিজের গতি বাড়ান এবং ব্যক্তিগত রেকর্ড তৈরি করুন।</p>
     </div>
     <span class="game-trophy" aria-hidden="true">🏆</span>
@@ -203,6 +325,8 @@
   </div>
 
   <div class="arena-playfield">
+    <div class="arena-word-label">চ্যালেঞ্জ</div>
+    <div id="gameVisual" class="arena-visual" aria-live="polite">প্রস্তুত?</div>
     <div class="arena-word-label">এখন টাইপ করুন</div>
     <div class="game-word" id="gameWord">READY?</div>
     <div class="arena-input-wrap">
@@ -938,7 +1062,7 @@ let lessonFontSize=19;
   }
  };
  const gameEl=id=>$c(id);
- const gameState={running:false,remaining:60,initial:60,score:0,errors:0,typedChars:0,correctChars:0,lives:3,startedAt:0,elapsed:0,timer:null,targetWords:25,mode:'quick',language:'en',difficulty:'medium',keyboardMode:'unicode',lastWord:'',wordBag:[],currentUnicode:'',lastInputValue:''};
+ const gameState={selectedGame:"Typing Speed Challenge",round:0,roundTimer:null,running:false,remaining:60,initial:60,score:0,errors:0,typedChars:0,correctChars:0,lives:3,startedAt:0,elapsed:0,timer:null,targetWords:25,mode:'quick',language:'en',difficulty:'medium',keyboardMode:'unicode',lastWord:'',wordBag:[],currentUnicode:'',lastInputValue:''};
  const gameBn=n=>bn(Math.max(0,Math.round(n)));
  const gameNormalize=t=>String(t||'').normalize('NFC').trim().toLocaleLowerCase();
  const gameShuffle=items=>{const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -971,21 +1095,47 @@ let lessonFontSize=19;
   const target=gameSegments(gameEl('gameWord').dataset.target||gameEl('gameWord').textContent),typed=gameSegments(gameEl('gameInput').value);
   gameEl('gameWord').innerHTML='';
   target.forEach((ch,i)=>{
-   const span=document.createElement('span');span.textContent=ch;
+   const span=document.createElement('span');
+   const masked=gameState.selectedGame==='Memory Typing'&&gameEl('gameWord').dataset.masked==='1';
+   span.textContent=masked?(i<typed.length?typed[i]:'·'):ch;
    span.className=i<typed.length?(gameClusterKey(typed[i])===gameClusterKey(ch)?'arena-char-correct':'arena-char-wrong'):'';
    gameEl('gameWord').appendChild(span);
   });
  };
- const gameNext=()=>{const word=gamePick();gameState.currentUnicode=word;let shown=word;if(gameState.language==='bn'&&gameState.keyboardMode==='classic'){if(typeof window.unicodeToBijoy!=='function')return false;try{shown=window.unicodeToBijoy(word);}catch(e){return false;}if(!shown)return false;}gameEl('gameWord').dataset.target=shown;gameEl('gameWord').textContent=shown;gameEl('gameWord').classList.toggle('classic',gameState.language==='bn'&&gameState.keyboardMode==='classic');gameEl('gameInput').classList.toggle('classic',gameState.language==='bn'&&gameState.keyboardMode==='classic');gameEl('gameInput').value='';gameState.lastInputValue='';gameRenderPrompt();return true;};
+ const gameSentences={en:["Practice makes progress.","A good learner keeps trying.","Typing improves with daily practice."],bn:["নিয়মিত অনুশীলনে দক্ষতা বাড়ে।","সঠিকভাবে টাইপ করতে মনোযোগ দাও।","শেখার জন্য ধৈর্য প্রয়োজন।"]};
+ const gamePromptData=()=>{
+  const name=gameState.selectedGame||'Typing Speed Challenge',lang=gameState.language,bank=gameWordBanks[lang][gameState.difficulty],pick=()=>gamePick();
+  let target=pick(),label='শব্দটি টাইপ করুন',visual='';
+  const sentence=()=>gameSentences[lang][Math.floor(Math.random()*gameSentences[lang].length)];
+  if(name==='Sentence Challenge'){target=sentence();label='সম্পূর্ণ বাক্যটি নির্ভুলভাবে টাইপ করুন';}
+  else if(name==='Missing Letters'){const w=pick(),a=gameSegments(w);if(a.length>2){const ix=Math.max(1,Math.floor(a.length/2));target=a[ix];visual=a.map((ch,i)=>i===ix?'＿':ch).join('');label='শব্দের বাদ পড়া অক্ষরটি লিখুন';}else{target=w;visual=w;}}
+  else if(name==='Math Typing'){const x=2+Math.floor(Math.random()*8),y=2+Math.floor(Math.random()*8);target=String(x+y);visual=`${x} + ${y} = ?`;label='যোগফল টাইপ করুন';}
+  else if(name==='Memory Typing'){visual=target;label='মনে রাখুন—শব্দটি অল্পক্ষণের মধ্যে আড়াল হবে';}
+  else if(name==='Word Hunter'){const choices=[target,pick(),pick()].sort(()=>Math.random()-.5);visual='লক্ষ্য শব্দ: '+target+'  |  বিকল্প: '+choices.join(' · ');label='লক্ষ্য শব্দটি টাইপ করুন';}
+  else if(name==='Keyboard Master'){target=gameSegments(target)[0]||target;label='একটি কী সঠিকভাবে টাইপ করুন';}
+  else if(name==='Spelling Challenge'){label='সঠিক বানানটি দেখে হুবহু টাইপ করুন';visual='বানান অনুশীলন: '+target;}
+  else if(name==='Typing Treasure Hunt'){label='ধনভাণ্ডারের পরবর্তী ধাপ আনলক করুন';visual='🗝️ ধাপ '+(gameState.round+1)+' · '+target;}
+  else if(name==='Accuracy Master'){label='ভুল না করে নির্ভুলভাবে টাইপ করুন';}
+  else if(name==='Typing Race'){label='প্রতিটি সঠিক শব্দে রেসের অগ্রগতি বাড়বে';visual='🏁 রেস রাউন্ড '+(gameState.round+1)+' · '+target;}
+  else if(name==='Word Bomb'){label='সময় ফুরানোর আগে শব্দটি টাইপ করুন';visual='💣 '+target;}
+  else if(name==='Balloon Pop'){label='শব্দটি টাইপ করে বেলুন ফাটান';visual='🎈 '+target;}
+  else if(name==='Typing Ninja'){label='দ্রুত টাইপ করে লক্ষ্যবস্তু কাটুন';visual='🥷 '+target;}
+  else if(name==='Falling Words'){label='পড়ে যাওয়ার আগে শব্দটি ধরুন';visual='⬇ '+target;}
+  return {target,visual:visual||target,label};
+ };
+ const gameNext=()=>{const item=gamePromptData();let shown=item.target;if(gameState.language==='bn'&&gameState.keyboardMode==='classic'){if(typeof window.unicodeToBijoy!=='function')return false;try{shown=window.unicodeToBijoy(item.target);}catch(e){return false;}if(!shown)return false;}gameState.currentUnicode=item.target;gameState.round++;gameEl('gameWord').dataset.target=shown;gameEl('gameWord').dataset.masked='0';gameEl('gameWord').textContent=shown;gameEl('gameVisual').textContent=item.visual===item.target?'':item.visual;const field=gameEl('typingGame').querySelector('.arena-playfield');field.classList.toggle('game-falling',gameState.selectedGame==='Falling Words');field.classList.toggle('game-bomb',gameState.selectedGame==='Word Bomb');field.classList.toggle('game-balloon',gameState.selectedGame==='Balloon Pop');field.classList.toggle('game-race',gameState.selectedGame==='Typing Race');gameEl('gameWord').classList.toggle('classic',gameState.language==='bn'&&gameState.keyboardMode==='classic');gameEl('gameInput').classList.toggle('classic',gameState.language==='bn'&&gameState.keyboardMode==='classic');gameEl('gameInput').value='';gameState.lastInputValue='';gameEl('gameInputHint').textContent=item.label;
+  if(gameState.selectedGame==='Memory Typing'){clearTimeout(gameState.roundTimer);gameState.roundTimer=setTimeout(()=>{if(gameState.running&&gameEl('gameWord').dataset.target===shown)gameEl('gameWord').dataset.masked='1';gameEl('gameWord').textContent='❓ ? ? ?';gameEl('gameVisual').textContent='🧠 মনে করে শব্দটি টাইপ করুন';},2200);}
+  gameRenderPrompt();return true;};
  const gameLoadRecords=()=>{try{return JSON.parse(localStorage.getItem('mjTypeArenaRecords')||'[]')}catch(e){return []}};
- const gameSaveRecords=records=>{try{localStorage.setItem('mjTypeArenaRecords',JSON.stringify(records.slice(0,10)))}catch(e){}};
+ const gameTotalCount=()=>{try{return Number(localStorage.getItem('mjTypeArenaTotalGames')||0)}catch(e){return 0}};
+ const gameSaveRecords=records=>{try{localStorage.setItem('mjTypeArenaRecords',JSON.stringify(records.slice(0,10)));localStorage.setItem('mjTypeArenaTotalGames',String(gameTotalCount()+1))}catch(e){}};
  const gameRenderProfile=()=>{
   const records=gameLoadRecords(),bestWpm=records.reduce((m,r)=>Math.max(m,r.wpm||0),0),bestAcc=records.reduce((m,r)=>Math.max(m,r.accuracy||0),0);
-  gameEl('arenaBestWpm').textContent=gameBn(bestWpm);gameEl('arenaBestAccuracy').textContent=gameBn(bestAcc)+'%';gameEl('arenaTotalGames').textContent=gameBn(records.length);
+  gameEl('arenaBestWpm').textContent=gameBn(bestWpm);gameEl('arenaBestAccuracy').textContent=gameBn(bestAcc)+'%';const total=gameTotalCount();gameEl('arenaTotalGames').textContent=gameBn(total);
   const list=gameEl('arenaLeaderboard');list.innerHTML='';
   if(!records.length){const li=document.createElement('li');li.textContent='এখনো কোনো স্কোর সংরক্ষিত হয়নি।';list.appendChild(li)}
   records.slice(0,5).forEach(r=>{const li=document.createElement('li');li.textContent=(r.language==='bn'?'বাংলা':'English')+' · '+gameBn(r.wpm)+' WPM · '+gameBn(r.accuracy)+'%';list.appendChild(li)});
-  const earned=[records.length>0, bestWpm>=30, bestAcc>=98];
+  const earned=[total>0, bestWpm>=30, bestAcc>=98];
   const names=['🎮 First Game','⚡ Speed Starter','🎯 Accuracy Star'];
   gameEl('arenaAchievements').innerHTML='';
   names.forEach((name,i)=>{const span=document.createElement('span');span.className='arena-achievement'+(earned[i]?'':' locked');span.textContent=earned[i]?name:'🔒 '+name.replace(/^[^ ]+ /,'');gameEl('arenaAchievements').appendChild(span)});
@@ -1002,7 +1152,7 @@ let lessonFontSize=19;
   gameState.running=false;clearInterval(gameState.timer);gameState.elapsed=Math.max(1,(Date.now()-gameState.startedAt)/1000);
   gameEl('gameInput').disabled=true;gameUpdate();
   const wpm=gameWpm(),accuracy=gameAccuracy();
-  gameEl('arenaResultTitle').textContent=reason==='লক্ষ্য পূরণ! ' ? 'চ্যালেঞ্জ সম্পন্ন!' : 'গেম শেষ!';
+  gameEl('arenaResultTitle').textContent=reason.trim()==='লক্ষ্য পূরণ!' ? 'চ্যালেঞ্জ সম্পন্ন!' : 'গেম শেষ!';
   gameEl('arenaResultMessage').textContent=reason+' আপনার ফলাফল সংরক্ষণ করা হয়েছে।';
   gameEl('resultWpm').textContent=gameBn(wpm);gameEl('resultAccuracy').textContent=gameBn(accuracy)+'%';gameEl('resultCorrect').textContent=gameBn(gameState.score);gameEl('resultErrors').textContent=gameBn(gameState.errors);
   gameEl('arenaResult').hidden=false;
@@ -1019,11 +1169,11 @@ let lessonFontSize=19;
  };
  const gameStart=()=>{
   clearInterval(gameState.timer);
-  gameState.mode=gameEl('arenaMode').value;gameState.language=gameEl('arenaLanguage').value;gameState.difficulty=gameEl('arenaDifficulty').value;gameState.keyboardMode=gameState.language==='bn'?gameEl('arenaTypingMode').value:'unicode';gameState.wordBag=[];
+  gameState.selectedGame=window.mjSelectedGame||gameState.selectedGame||'Typing Speed Challenge';gameState.round=0;gameState.mode=gameEl('arenaMode').value;gameState.language=gameEl('arenaLanguage').value;gameState.difficulty=gameEl('arenaDifficulty').value;gameState.keyboardMode=gameState.language==='bn'?gameEl('arenaTypingMode').value:'unicode';gameState.wordBag=[];
   gameState.initial=Number(gameEl('arenaDuration').value);gameState.remaining=gameState.initial;gameState.targetWords=Number(gameEl('arenaWordCount').value);
   gameState.score=0;gameState.errors=0;gameState.typedChars=0;gameState.correctChars=0;gameState.lives=3;gameState.lastWord='';gameState.lastInputValue='';gameState.elapsed=0;
   gameState.startedAt=Date.now();gameState.running=true;
-  gameEl('arenaResult').hidden=true;gameEl('gameInput').disabled=false;gameEl('gameMessage').textContent='শুরু হয়েছে! সঠিক শব্দ টাইপ করুন।';
+  gameEl('arenaResult').hidden=true;gameEl('gameInput').disabled=false;gameEl('gameVisual').textContent='চ্যালেঞ্জ শুরু হচ্ছে…';gameEl('gameMessage').textContent='শুরু হয়েছে! সঠিক শব্দ টাইপ করুন।';
   if(gameState.language==='bn'&&gameState.keyboardMode==='classic'&&typeof window.unicodeToBijoy!=='function'){gameState.running=false;gameEl('gameInput').disabled=true;gameEl('gameMessage').textContent='বিজয় মোড চালু করা যায়নি: Bijoy converter লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে পেজ রিফ্রেশ করুন।';return;}if(!gameNext()){gameState.running=false;gameEl('gameInput').disabled=true;gameEl('gameMessage').textContent='শব্দ প্রস্তুত করা যায়নি। ইউনিকোড মোড ব্যবহার করুন বা পেজ রিফ্রেশ করুন।';return;}gameUpdate();gameEl('gameInput').focus();
   if(gameState.mode!=='practice')gameState.timer=setInterval(()=>{
    if(!gameState.running)return;
@@ -1043,7 +1193,7 @@ let lessonFontSize=19;
  gameEl('arenaMode').addEventListener('change',gameConfigure);
  ['arenaLanguage','arenaDifficulty','arenaDuration','arenaWordCount','arenaTypingMode'].forEach(id=>gameEl(id).addEventListener('change',()=>{if(!gameState.running){gameState.wordBag=[];gameState.lastWord='';gameConfigure();}}));window.addEventListener('bijoy-converter-ready',()=>{if(!gameState.running)gameConfigure();});
  gameEl('gameStart').addEventListener('click',gameStart);
- gameEl('gameReset').addEventListener('click',()=>{clearInterval(gameState.timer);gameState.running=false;gameEl('gameInput').disabled=true;gameEl('gameInput').value='';gameEl('gameWord').textContent='READY?';gameEl('arenaResult').hidden=true;gameState.remaining=Number(gameEl('arenaDuration').value);gameState.wordBag=[];gameState.lastWord='';gameState.lastInputValue='';gameEl('gameWord').classList.remove('classic');gameEl('gameInput').classList.remove('classic');gameState.score=0;gameState.errors=0;gameState.typedChars=0;gameState.correctChars=0;gameState.lives=3;gameState.elapsed=0;gameUpdate();gameEl('gameMessage').textContent='রিসেট হয়েছে। আবার গেম শুরু করুন।'});
+ gameEl('gameReset').addEventListener('click',()=>{clearInterval(gameState.timer);gameState.running=false;gameEl('gameInput').disabled=true;gameEl('gameInput').value='';gameEl('gameWord').textContent='READY?';gameEl('gameVisual').textContent='প্রস্তুত?';gameEl('gameWord').dataset.masked='0';gameEl('arenaResult').hidden=true;gameState.remaining=Number(gameEl('arenaDuration').value);gameState.wordBag=[];gameState.lastWord='';gameState.lastInputValue='';gameEl('gameWord').classList.remove('classic');gameEl('gameInput').classList.remove('classic');gameState.score=0;gameState.errors=0;gameState.typedChars=0;gameState.correctChars=0;gameState.lives=3;gameState.elapsed=0;gameUpdate();gameEl('gameMessage').textContent='রিসেট হয়েছে। আবার গেম শুরু করুন।'});
  gameEl('gamePlayAgain').addEventListener('click',gameStart);
  gameEl('gameInput').addEventListener('input',()=>{
   if(!gameState.running)return;
@@ -1051,7 +1201,8 @@ let lessonFontSize=19;
   gameRenderPrompt();
   if(gameNormalize(typed)===gameNormalize(target)){
    gameCountAttempt(typed,target);gameState.score++;gameUpdate();
-   gameEl('gameMessage').textContent='দারুণ! পরের শব্দটি টাইপ করুন।';
+   const fx=gameState.selectedGame;if(fx==='Balloon Pop'||fx==='Typing Ninja'||fx==='Falling Words'){gameEl('gameWord').classList.remove('arena-pop');void gameEl('gameWord').offsetWidth;gameEl('gameWord').classList.add('arena-pop');}
+   const feedback={'Typing Speed Challenge':'⚡ গতি ধরে রাখুন!','Falling Words':'⬇ শব্দটি পড়ার আগেই ধরেছেন!','Typing Race':'🏁 দারুণ! রেসে এগিয়ে গেছেন।','Word Hunter':'🔎 লক্ষ্য শব্দ খুঁজে পেয়েছেন!','Word Bomb':'💣 সময়ের আগেই নিষ্ক্রিয় করেছেন!','Balloon Pop':'🎈 পপ! বেলুন ফেটেছে!','Typing Ninja':'🥷 নিখুঁত আঘাত!','Memory Typing':'🧠 স্মৃতিশক্তি ভালো!','Sentence Challenge':'📝 বাক্যটি সম্পন্ন!','Missing Letters':'🔤 হারানো অক্ষরটি পেয়েছেন!','Keyboard Master':'⌨️ কী-টি ঠিক ধরেছেন!','Spelling Challenge':'📚 বানান সঠিক!','Math Typing':'➕ সঠিক হিসাব!','Typing Treasure Hunt':'🗝️ ধনভাণ্ডারের নতুন ধাপ খুলেছে!','Accuracy Master':'🎯 নির্ভুল টাইপিং!'};gameEl('gameMessage').textContent=feedback[fx]||'দারুণ! পরের চ্যালেঞ্জটি নিন।';
    if(gameState.mode==='words'&&gameState.score>=gameState.targetWords){gameStop('লক্ষ্য পূরণ! ');return;}
    gameNext();gameUpdate();
   }
