@@ -158,11 +158,11 @@
 .ma-chip{display:inline-block;padding:6px 11px;border-radius:20px;background:var(--a-soft);border:1px solid var(--a-line);font-size:12px;margin:3px}.ma-chip.lock{opacity:.5}
 #mjPlay{position:fixed;left:0;right:0;top:0;height:100%;z-index:9999;background:var(--a-bg);color:var(--a-ink);display:flex;flex-direction:column;font-family:system-ui,"Noto Sans Bengali",sans-serif;border-top:5px solid hsl(var(--h) 62% 50%)}
 .ma-head,.ma-hud,.ma-msg,#maForm{width:min(900px,100%);margin:0 auto;padding-left:10px;padding-right:10px}
-.ma-head{display:flex;gap:6px;align-items:center;padding-top:8px}.ma-head b{flex:1;font-size:15px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ma-head .ma-btn{padding:7px 10px}
+.ma-head{display:flex;gap:4px;align-items:center;padding-top:8px}.ma-head b{flex:1;font-size:15px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ma-head .ma-btn{padding:7px 10px}
 .ma-hud{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding-top:7px}
 .ma-hud div{background:var(--a-card);border-radius:8px;text-align:center;padding:4px 0;min-width:0}.ma-hud b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.ma-hud small{font-size:9.5px;color:var(--a-mut)}
 .ma-track{height:6px;border-radius:9px;background:var(--a-line);overflow:hidden;margin:6px auto 0;width:min(880px,95%);flex:0 0 6px}.ma-track i{display:block;height:100%;width:0;background:hsl(var(--h) 62% 50%)}
-#maStage{flex:1;min-height:0;overflow:auto;position:relative;width:min(900px,100%);margin:0 auto;padding:10px;text-align:center}
+#maStage{flex:1;min-width:0;min-height:0;overflow:auto;position:relative;width:min(900px,100%);margin:0 auto;padding:10px;text-align:center}
 .ma-msg{min-height:22px;font-size:13px;text-align:center;color:var(--a-mut)}.ma-msg.good{color:#16986b}.ma-msg.bad{color:#e0524f}
 #maForm{display:flex;gap:7px;padding-top:5px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
 #maInput{flex:1;min-width:0;font:inherit;font-size:18px;padding:11px 13px;border:2px solid var(--a-line);border-radius:12px;background:var(--a-card);color:var(--a-ink);outline:none}#maInput:focus{border-color:hsl(var(--h) 62% 50%)}
@@ -173,7 +173,7 @@
 .ma-sub{color:var(--a-mut);font-size:14px;line-height:1.7;margin:5px 0}
 .ma-field{position:relative;height:100%;min-height:210px;overflow:hidden;border-radius:14px;background:var(--a-card);border:1px solid var(--a-line)}
 .ma-fly{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-weight:800;font-size:clamp(15px,4vw,19px);padding:5px 10px;border-radius:20px;background:var(--a-bg);border:2px solid hsl(var(--h) 62% 50%)}
-.ma-levels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:320px;margin:10px auto}.ma-levels button:disabled{opacity:.45;cursor:default}
+.ma-levels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:340px;margin:10px auto}.ma-levels button{padding:6px 2px;min-height:44px}.ma-levels i{display:block;font-style:normal;font-size:9px;line-height:11px;min-height:11px;color:#f59e0b}.ma-levels button:disabled{opacity:.45;cursor:default}
 #maScene{display:block;flex:0 0 auto;width:min(880px,calc(100% - 20px));height:clamp(82px,19vh,170px);margin:7px auto 0;border-radius:14px;box-shadow:0 4px 14px #0003}
 #mjPlay.short #maScene{height:62px}
 .ma-tile{box-shadow:0 3px 0 var(--a-line),0 6px 12px #0001}button.ma-tile:active{transform:translateY(2px)}
@@ -184,6 +184,10 @@
 #mjPlay[data-game="6"] .ma-fly::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:24px;background:#555}
 #mjPlay[data-game="23"] .ma-fly{background:linear-gradient(#d9f99d,#84a85a);border-color:#3f5d22}
 #mjPlay[data-game="94"] .ma-fly{background:linear-gradient(#e0f2ff,#60a5fa);border-radius:8px 50% 50% 50%}
+.ma-wrap{flex:1;min-height:0;display:flex;position:relative;width:min(900px,100%);margin:0 auto}
+#maFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#maPowers{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;width:min(900px,100%);margin:0 auto;padding:0 8px}#maPowers button{padding:5px 10px;font-size:12px;border-color:#f59e0b;animation:maPop .35s}
+.ma-stars{font-size:46px;letter-spacing:8px;color:#cbd5e1}.ma-stars span{display:inline-block}.ma-stars .on{color:#f59e0b;text-shadow:0 3px 10px #f59e0b88;animation:maPop .6s both}.ma-stars span:nth-child(2){animation-delay:.2s}.ma-stars span:nth-child(3){animation-delay:.4s}
 .ma-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0}
 .ma-tile{font:inherit;min-width:48px;min-height:48px;padding:7px 10px;border-radius:11px;border:2px solid var(--a-line);background:var(--a-card);color:var(--a-ink);display:grid;place-items:center;font-weight:800}
 button.ma-tile{cursor:pointer}.ma-tile.on{border-color:hsl(var(--h) 62% 50%);background:var(--a-soft)}.ma-tile.done{background:#16986b;color:#fff;border-color:#16986b}
@@ -330,7 +334,7 @@ button.ma-tile{cursor:pointer}.ma-tile.on{border-color:hsl(var(--h) 62% 50%);bac
 </section>
 <section id="mjArena" hidden aria-labelledby="maTitle">
   <h2 id="maTitle">🕹️ ৯৫টি বাংলা ও ইংরেজি টাইপিং গেম</h2>
-  <p>ফলিং ওয়ার্ড, টাইপিং রেস, ক্রসওয়ার্ড, বাংলা শব্দভান্ডার, সাধারণ জ্ঞান, বস ব্যাটলসহ ৮টি ক্যাটাগরির অনলাইন টাইপিং গেম ফ্রি খেলুন। বাংলা গেমে ইউনিকোড কিবোর্ড (অভ্র বা মোবাইলের বাংলা কিবোর্ড) ব্যবহার করুন।</p>
+  <p>ফলিং ওয়ার্ড, টাইপিং রেস, ক্রসওয়ার্ড, বাংলা শব্দভান্ডার, সাধারণ জ্ঞান, বস ব্যাটলসহ ৮টি ক্যাটাগরির অনলাইন টাইপিং গেম ফ্রি খেলুন। প্রতিটি গেমে ২০টি লেভেল, সাউন্ড ইফেক্ট ও মিউজিক আছে। বাংলা গেমে ইউনিকোড কিবোর্ড (অভ্র বা মোবাইলের বাংলা কিবোর্ড) ব্যবহার করুন।</p>
   <div class="ma-bar">
     <input type="search" id="maSearch" placeholder="🔍 গেম খুঁজুন…" aria-label="গেম খুঁজুন">
     <select id="maCat" aria-label="ক্যাটাগরি"></select>
@@ -640,7 +644,7 @@ $('downloadHistory').onclick=()=>{const rows=[['তারিখ','বিষয়',
     </section>
   </div>
   <div class="footer-bottom">
-    <p class="app-credit">Created and Developed by Md. Jakaria (Sohag)</p>
+    <p class="app-credit">Created and Developed by <a href="https://www.facebook.com/share/1A6FcRgUb4/" target="_blank" rel="noopener noreferrer" title="Facebook প্রোফাইল দেখুন" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px">Md. Jakaria (Sohag)</a></p>
     <p class="footer-note">© <span id="footerYear"></span> MJ বাংলা টাইপিং ল্যাব। সর্বস্বত্ব সংরক্ষিত।</p>
   </div>
 </footer>
@@ -1328,13 +1332,14 @@ const SCENES=(
 let stage2d=null;
 const calm=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function makeScene(canvas){
-  const c=canvas.getContext('2d');let id=1,raf=0,parts=[],shake=0,jump=0,shot=1,flash='',fa=0,shown=0,won=false,t0=performance.now(),prev=t0;
+  const c=canvas.getContext('2d');let id=1,raf=0,parts=[],shake=0,jy=0,vy=0,kx=0,kv=0,vs=0,lv=1,shot=1,flash='',fa=0,shown=0,won=false,t0=performance.now(),prev=t0;
   function draw(now){
     const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
     const dpr=Math.min(2,window.devicePixelRatio||1);if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
     const dt=Math.min(.05,(now-prev)/1000);prev=now;const g=run,frozen=calm()||(g&&g.paused),t=frozen?2:(now-t0)/1000;
     let p=0;if(g){p=g.prog!==null?g.prog:g.limit?g.t/1000/g.limit:Math.min(1,g.correct/20);canvas.dataset.p=p}else p=won?1:+canvas.dataset.p||0;
-    shown+=(Math.max(0,Math.min(1,p))-shown)*Math.min(1,dt*5);
+    /* স্প্রিং-ড্যাম্পার: গতি বাড়ে-কমে বাস্তব বস্তুর মতো */
+    vs+=((Math.max(0,Math.min(1,p))-shown)*60-vs*11)*dt;shown+=vs*dt;
     const[env,actor,goal,mode]=SCENES[id-1],k=Math.max(.55,H/112),base=H*.93;
     c.setTransform(dpr,0,0,dpr,0,0);c.save();if(shake>0){c.translate((Math.random()-.5)*8*shake,0);shake=Math.max(0,shake-dt*3)}
     ENV[env](c,W,H,t);
@@ -1350,12 +1355,22 @@ function makeScene(canvas){
     const gv=mode==='open'?shown:mode==='shoot'?0:won?1:shown;
     if(goal==='monster'){c.save();c.globalAlpha=won?Math.max(0,1-fa*0):1;put('monster',gx,won?base+30*k:gy,k*(1.05-shown*.3));c.restore()}
     else put(goal,gx,gy,k*.8,undefined,gv);
-    jump=Math.max(0,jump-dt*3);
-    put(actor,ax,ay-Math.sin(jump*Math.PI)*12*k,k*.95,col,shown);
+    /* লাফ (মাধ্যাকর্ষণ) ও ভুলে পিছিয়ে যাওয়া (স্প্রিং) */
+    vy+=620*dt;jy=Math.min(0,jy+vy*dt);if(jy===0&&vy>0)vy=vy>90?-vy*.35:0;
+    kv+=(-kx*90-kv*9)*dt;kx+=kv*dt;
+    if(run&&run.combo>=5){for(let i=0;i<7;i++){const f=(t*2+i/7)%1;oval(c,ax+Math.sin(i*2.1+t*8)*13*k,ay-f*52*k,(1-f)*7*k,(1-f)*10*k,'rgba(255,'+(90+f*150|0)+',20,'+(1-f)*.75+')')}}
+    put(actor,ax+kx*k,ay+jy*k,k*.95,col,shown);
+    if(run&&run.frozen>0){c.fillStyle='#bae6fd55';c.fillRect(0,0,W,H);for(let i=0;i<26;i++){c.fillStyle='#fff';c.fillRect(hash(i)*W,(hash(i+4)*H+t*12)%H,3,3)}}
     if(shot<1){shot=Math.min(1,shot+dt*3);const x=ax+20*k+(gx-ax-20*k)*shot,y=base-30*k-Math.sin(shot*Math.PI)*22*k;line(c,[[x-14*k,y+2],[x,y]],'#fff3b0',3*k);ball(c,x,y,4*k,'#fff','#ff9800');if(shot===1)burst(gx,base-30*k,16)}
     if(won&&Math.random()<.5)parts.push({x:Math.random()*W,y:-4,vx:(Math.random()-.5)*30,vy:40+Math.random()*50,l:2,col:'hsl('+(Math.random()*360|0)+' 90% 60%)',q:1});
     for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.l-=dt;if(q.l<=0){parts.splice(i,1);continue}q.x+=q.vx*dt;q.y+=q.vy*dt;if(!q.q)q.vy+=160*dt;c.globalAlpha=Math.min(1,q.l*1.6);c.fillStyle=q.col;if(q.q)c.fillRect(q.x,q.y,5,3);else{c.beginPath();c.arc(q.x,q.y,2.6,0,TAU);c.fill()}}
     c.globalAlpha=1;
+    /* লেভেল অনুযায়ী আবহাওয়া: ৬–১০ গোধূলি, ১১–১৫ রাত, ১৬–২০ ঝড় */
+    if(lv>15){c.fillStyle='#0f172a66';c.fillRect(0,0,W,H);for(let i=0;i<45;i++){const y=(hash(i)*H+t*260)%H,x=(hash(i+7)*W+t*70)%W;line(c,[[x,y],[x-3,y+9]],'#dbeafe88',1.2)}if((t%4.7)<.09){c.fillStyle='#fff8';c.fillRect(0,0,W,H)}}
+    else if(lv>10){c.fillStyle='#0b103a66';c.fillRect(0,0,W,H);for(let i=0;i<6;i++){const a=.5+.5*Math.sin(t*3+i);ball(c,hash(i+20)*W+Math.sin(t+i)*9,H*.45+hash(i+31)*H*.4,2,'rgba(255,255,160,'+a+')','rgba(255,220,0,0)')}}
+    else if(lv>5){c.fillStyle='#ff7a1a22';c.fillRect(0,0,W,H)}
+    if(lv%5===0){const hp=Math.max(0,1-shown),bx=W*.5;if(goal!=='monster')put('monster',bx+Math.sin(t*2)*14,H*.55+Math.sin(t*3)*3,k*.5,lv===20?'#b91c1c':'#5b21b6');box(c,bx-44,5,88,8,4,'#0008');box(c,bx-42,7,84*hp,4,2,'#f43f5e')}
+    c.font='800 12px system-ui,sans-serif';c.textAlign='left';box(c,6,5,62,18,9,'#0008');c.fillStyle='#fff';c.fillText('লেভেল '+bn(lv),13,18);
     if(fa>0){fa=Math.max(0,fa-dt*2.5);c.fillStyle=flash;c.globalAlpha=fa*.35;c.fillRect(0,0,W,H);c.globalAlpha=1}
     c.restore();
     canvas.ax=ax;canvas.ay=base-30*k;canvas.mode=mode;
@@ -1363,11 +1378,105 @@ function makeScene(canvas){
   function burst(x,y,n){for(let i=0;i<n&&parts.length<160;i++){const a=Math.random()*TAU,s=30+Math.random()*90;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,l:.5+Math.random()*.5,col:'hsl('+(35+Math.random()*50|0)+' 100% 62%)'})}}
   const loopDraw=now=>{draw(now);raf=requestAnimationFrame(loopDraw)};
   return{
-    set(i){id=i;parts=[];shown=0;won=false;fa=0;shake=0;shot=1;canvas.dataset.p=0;canvas.setAttribute('aria-label','গেমের দৃশ্য');if(!raf)raf=requestAnimationFrame(loopDraw)},
+    level(v){lv=v},
+    set(i){id=i;jy=vy=kx=kv=vs=0;parts=[];shown=0;won=false;fa=0;shake=0;shot=1;canvas.dataset.p=0;canvas.setAttribute('aria-label','গেমের দৃশ্য');if(!raf)raf=requestAnimationFrame(loopDraw)},
     stop(){cancelAnimationFrame(raf);raf=0},
-    good(){jump=1;if(canvas.mode==='shoot')shot=0;else burst(canvas.ax||40,canvas.ay||40,12)},
-    bad(){shake=1;flash='#ef4444';fa=1},
+    good(){vy=-170;if(canvas.mode==='shoot')shot=0;else burst(canvas.ax||40,canvas.ay||40,12)},
+    bad(){kv=-150;shake=1;flash='#ef4444';fa=1},
     win(ok){won=ok;if(ok){flash='#fde047';fa=1}}
+  };
+}
+
+/* ---------- সাউন্ড ইফেক্ট ও ব্যাকগ্রাউন্ড মিউজিক (ব্রাউজারেই তৈরি, কোনো ফাইল লাগে না) ---------- */
+const AU=(()=>{
+  let cx=null,sfxBus,musBus,noiseBuf,timer=0,step=0,next=0,style=null;
+  const init=()=>{
+    if(!cx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{cx=new A()}catch(e){return null}
+      const comp=cx.createDynamicsCompressor();comp.connect(cx.destination);
+      sfxBus=cx.createGain();sfxBus.gain.value=.9;sfxBus.connect(comp);musBus=cx.createGain();musBus.gain.value=.34;musBus.connect(comp);
+      noiseBuf=cx.createBuffer(1,cx.sampleRate,cx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    if(cx.state==='suspended')cx.resume();return cx};
+  const osc=(bus,f,t,dur,type,vol,slide)=>{const o=cx.createOscillator(),g=cx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.02)};
+  const noise=(bus,t,dur,vol,f,type,to)=>{const s=cx.createBufferSource(),b=cx.createBiquadFilter(),g=cx.createGain();s.buffer=noiseBuf;b.type=type||'lowpass';b.frequency.setValueAtTime(f,t);if(to)b.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(b);b.connect(g);g.connect(bus);s.start(t,Math.random()*.5,dur)};
+  const FX={
+    key:t=>noise(sfxBus,t,.03,.12,2600+Math.random()*900,'bandpass'),
+    good:(t,c)=>{const b=523*Math.pow(2,Math.min(c||0,12)/12);[0,4,7].forEach((n,i)=>osc(sfxBus,b*Math.pow(2,n/12),t+i*.055,.16,'triangle',.22))},
+    bad:t=>{osc(sfxBus,170,t,.25,'sawtooth',.18,70);noise(sfxBus,t,.15,.2,500)},
+    pop:t=>{osc(sfxBus,700,t,.09,'sine',.3,180);noise(sfxBus,t,.08,.28,3200,'highpass')},
+    boom:t=>{noise(sfxBus,t,.6,.5,900,'lowpass',60);osc(sfxBus,110,t,.5,'sine',.35,35)},
+    shoot:t=>noise(sfxBus,t,.22,.3,500,'bandpass',3500),
+    splash:t=>noise(sfxBus,t,.3,.25,2400,'lowpass',300),
+    power:t=>[0,3,7,12,15].forEach((n,i)=>osc(sfxBus,440*Math.pow(2,n/12),t+i*.06,.2,'square',.1)),
+    start:t=>[392,523,659].forEach((f,i)=>osc(sfxBus,f,t+i*.09,.18,'triangle',.22)),
+    win:t=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>{osc(sfxBus,f,t+i*.12,.28,'triangle',.25);osc(sfxBus,f/2,t+i*.12,.28,'sine',.18)}),
+    lose:t=>[392,370,349,262].forEach((f,i)=>osc(sfxBus,f,t+i*.2,.35,'triangle',.22))
+  };
+  /* থিম: গতি, মূল স্বর, স্কেল, কর্ড, বাদ্যের ধরন */
+  const STYLES={
+    happy:{bpm:112,root:60,scale:[0,2,4,7,9],prog:[0,7,9,5],lead:'triangle',drum:1},
+    space:{bpm:76,root:57,scale:[0,3,5,7,10],prog:[0,-4,3,-2],lead:'sine',drum:0},
+    adventure:{bpm:104,root:55,scale:[0,2,3,7,9],prog:[0,5,-2,7],lead:'square',drum:1},
+    mystery:{bpm:84,root:52,scale:[0,2,3,5,8],prog:[0,1,-4,-5],lead:'triangle',drum:0},
+    water:{bpm:80,root:62,scale:[0,2,4,7,11],prog:[0,5,2,7],lead:'sine',drum:0},
+    battle:{bpm:132,root:50,scale:[0,3,5,6,7,10],prog:[0,-2,-4,-5],lead:'sawtooth',drum:2},
+    arcade:{bpm:126,root:57,scale:[0,3,5,7,10],prog:[0,5,3,7],lead:'square',drum:2},
+    study:{bpm:90,root:60,scale:[0,2,4,7,9],prog:[0,9,5,7],lead:'sine',drum:0}
+  };
+  const BY_ENV={road:'arcade',sky:'happy',space:'space',forest:'adventure',ocean:'water',deep:'water',mountain:'adventure',desert:'adventure',island:'water',castle:'battle',city:'arcade',stadium:'arcade',library:'study',class:'study',lab:'study',dungeon:'mystery',garden:'happy',farm:'happy',terminal:'arcade',neon:'arcade',rain:'mystery',volcano:'battle',night:'mystery'};
+  const midi=n=>440*Math.pow(2,(n-69)/12);
+  function play16(t,i){
+    const s=style,bar=(i/16|0)%4,beat=i%16,chord=s.root+s.prog[bar];
+    if(beat===0){[0,s.scale[2],7].forEach(n=>osc(musBus,midi(chord+n),t,60/s.bpm*3.8,'sine',.09))}
+    if(beat%4===0)osc(musBus,midi(chord-12+(beat===8?7:0)),t,.3,'triangle',.26);
+    const variation=(i/64|0)%3;
+    if(beat%2===0&&hash(i*7+s.bpm+variation*91)>(s.drum?.38:.55)){const deg=Math.floor(hash(i*3+bar+variation*13+s.root)*s.scale.length);osc(musBus,midi(s.root+12+s.scale[deg]+(hash(i+variation)>.8?12:0)),t,.22,s.lead,s.lead==='sine'?.16:.065)}
+    if(s.drum){if(beat%8===0)osc(musBus,120,t,.16,'sine',.5,40);if(beat%8===4)noise(musBus,t,.12,.22,1800,'highpass');if(beat%(s.drum===2?2:4)===2)noise(musBus,t,.04,.1,7000,'highpass')}
+  }
+  function schedule(){if(!cx||!style)return;while(next<cx.currentTime+.25){play16(next,step);next+=60/style.bpm/4;step++}}
+  return{
+    unlock:init,
+    sfx(name,arg){if(!DB.sfx||!init())return;try{FX[name](cx.currentTime+.01,arg)}catch(e){}},
+    music(env){this.stop();if(!DB.music||!init())return;style=STYLES[BY_ENV[env]||'happy'];step=0;next=cx.currentTime+.1;musBus.gain.cancelScheduledValues(cx.currentTime);musBus.gain.value=.34;timer=setInterval(schedule,60);schedule()},
+    stop(){clearInterval(timer);timer=0;style=null;if(cx){musBus.gain.cancelScheduledValues(cx.currentTime);musBus.gain.value=0}},
+    note(f,at,dur,type){if(!DB.sfx||!init())return;osc(sfxBus,f,cx.currentTime+(at||0),dur||.2,type||'sine',.2)},
+    get playing(){return!!timer},
+    get state(){return cx?cx.state:'none'}
+  };
+})();
+
+/* ---------- ছোট ফিজিক্স ইঞ্জিন: মাধ্যাকর্ষণ, বায়ু-বাধা, ধাক্কা, লাফানো, ঘূর্ণন ---------- */
+function makePhysics(canvas){
+  const c=canvas.getContext('2d'),G=900;let bodies=[],raf=0,prev=0;
+  function step(now){
+    const dt=Math.min(.033,(now-prev)/1000||.016);prev=now;
+    const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+    if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+    c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+    if(!(run&&run.paused)){
+      for(const b of bodies){b.life-=dt;b.vy+=G*b.g*dt;b.vx*=1-b.drag*dt;b.vy*=1-b.drag*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;
+        if(b.bounce){if(b.y>H-b.r&&b.vy>0){b.y=H-b.r;b.vy*=-b.bounce;b.vx*=.82;b.va*=.7}if((b.x<b.r&&b.vx<0)||(b.x>W-b.r&&b.vx>0))b.vx*=-b.bounce}}
+      /* বস্তুর পারস্পরিক সংঘর্ষ */
+      const solid=bodies.filter(b=>b.bounce);
+      for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++){const p=solid[i],q=solid[j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy),m=p.r+q.r;
+        if(d>0&&d<m){const nx=dx/d,ny=dy/d,o=(m-d)/2;p.x-=nx*o;p.y-=ny*o;q.x+=nx*o;q.y+=ny*o;const v=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;if(v<0){p.vx+=v*nx*.8;p.vy+=v*ny*.8;q.vx-=v*nx*.8;q.vy-=v*ny*.8}}}
+    }
+    bodies=bodies.filter(b=>b.life>0);
+    for(const b of bodies){c.save();c.globalAlpha=Math.max(0,Math.min(1,b.life*2));c.translate(b.x,b.y);c.rotate(b.a);
+      if(b.text){c.font='800 '+b.size+'px system-ui,"Noto Sans Bengali",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=3.5;c.strokeStyle='#0008';c.strokeText(b.text,0,0);c.fillStyle=b.col;c.fillText(b.text,0,0)}
+      else{c.fillStyle=b.col;c.fillRect(-b.r,-b.r*.6,b.r*2,b.r*1.2)}
+      c.restore()}
+    raf=bodies.length?requestAnimationFrame(step):0;
+  }
+  const add=o=>{if(bodies.length>140)bodies.shift();bodies.push(Object.assign({vx:0,vy:0,g:1,drag:.5,a:0,va:0,r:5,life:1.4,bounce:0},o));if(!raf){prev=performance.now();raf=requestAnimationFrame(step)}};
+  const R=(a,b)=>a+Math.random()*(b-a);
+  return{
+    /* শব্দের অক্ষরগুলো ছিটকে পড়ে ও লাফায় */
+    letters(word,x,y){const cs=clusters(word).slice(0,6);cs.forEach((ch,i)=>add({text:ch,size:17,r:8,x:x+(i<cs.length/2?-60:60)+(i-cs.length/2)*8,y,vx:(i<cs.length/2?-1:1)*R(150,320),vy:R(-220,-40),va:R(-7,7),bounce:.55,life:R(.6,.9),col:'hsl('+((i*40+Math.random()*60)%360|0)+' 95% 65%)'}))},
+    shards(x,y,n,hue){for(let i=0;i<n;i++)add({x,y,r:R(2,5),vx:R(-240,240),vy:R(-340,60),va:R(-12,12),bounce:.4,life:R(.6,1.3),col:'hsl('+((hue===undefined?Math.random()*360:hue+R(-18,18))|0)+' 90% 60%)'})},
+    score(text,x,y,col){add({text,size:21,x,y,vy:-90,g:0,drag:1.2,life:1,col:col||'#fde047'})},
+    confetti(){const W=canvas.clientWidth;for(let i=0;i<90;i++)add({x:R(0,W),y:R(-160,0),r:R(3,6),vx:R(-60,60),vy:R(40,160),g:.22,drag:1.1,va:R(-9,9),life:R(2,3.5),col:'hsl('+(Math.random()*360|0)+' 90% 60%)'})},
+    clear(){bodies=[];cancelAnimationFrame(raf);raf=0;c.clearRect(0,0,canvas.width,canvas.height)},
+    get count(){return bodies.length}
   };
 }
 
@@ -1384,7 +1493,7 @@ const cps=s=>Array.from(s);
 const clusters=s=>{const out=[];for(const c of cps(String(s).normalize('NFC'))){const p=out[out.length-1];if(p&&(/\p{M}|[\u200C\u200D]/u.test(c)||/[\u09CD\u200D]$/.test(p)))out[out.length-1]+=c;else out.push(c)}return out};
 const matches=(typed,target)=>{const t=cps(typed),r=cps(target);return t.filter((c,i)=>c===r[i]).length};
 const KEY='mjArena95';
-const blank=()=>({lv:{},played:0,total:0,bestWpm:0,accSum:0,accN:0,g:{},fav:[],recent:[],ach:[],days:{},week:{},theme:'light',lang:'bn'});
+const blank=()=>({lv:{},stars:{},seen:[],sfx:true,music:true,played:0,total:0,bestWpm:0,accSum:0,accN:0,g:{},fav:[],recent:[],ach:[],days:{},week:{},theme:'light',lang:'bn'});
 let DB=blank();try{DB=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const CATS=['বেসিক টাইপিং','অ্যাডভেঞ্চার ও মিশন','স্পিড ও রিফ্লেক্স','পাজল ও ব্রেইন','মজা ও বিনোদন','শিক্ষামূলক','ভিজ্যুয়াল ও ক্রিয়েটিভ','প্রতিযোগিতা ও স্পেশাল'];
@@ -1393,17 +1502,26 @@ const GAMES=[];
 /* o: time=[সহজ,মাঝারি,কঠিন] সেকেন্ড (0 = সময়সীমা নেই), lang='en'|'bn' */
 function G(icon,name,desc,how,o,run){const id=GAMES.length+1;GAMES.push({id,icon,name,desc,how,run,time:o.time||0,lang:o.lang||'',cat:CATEND.findIndex(e=>id<=e),h:(id*47)%360})}
 
-let run=null,last=0,loop=null,opener=null,level=1,scene=null;
-/* লেভেল ১–১০: ১–৩ সহজ, ৪–৭ মাঝারি, ৮–১০ কঠিন; সংখ্যাগুলো ধাপে ধাপে বদলায় */
-const tier=lv=>lv<=3?0:lv<=7?1:2;
-const scale=(lv,a,b,c)=>{if(typeof a!=='number')return[a,b,c][tier(lv)];const f=(lv-1)/9,v=f<=.5?a+(b-a)*f*2:b+(c-b)*(f-.5)*2;return Number.isInteger(a)&&Number.isInteger(b)&&Number.isInteger(c)?Math.round(v):v};
-const needAcc=lv=>70+lv*2,needWords=(lv,sec)=>Math.max(1,Math.round(sec/60*(3+lv*.9)));
-function deck(list){let bag=[],prev;return()=>{if(!bag.length){bag=shuffle(list);if(bag.length>1&&bag[bag.length-1]===prev)bag.unshift(bag.pop())}return prev=bag.pop()}}
+let run=null,last=0,loop=null,opener=null,level=1,scene=null,fx=null;
+/* লেভেল ১–২০: ১–৬ সহজ, ৭–১৪ মাঝারি, ১৫–২০ কঠিন; সংখ্যাগুলো ধাপে ধাপে বদলায় */
+const MAXLV=20,tier=lv=>lv<=6?0:lv<=14?1:2;
+const scale=(lv,a,b,c)=>{if(typeof a!=='number')return[a,b,c][tier(lv)];const f=(lv-1)/(MAXLV-1),v=f<=.5?a+(b-a)*f*2:b+(c-b)*(f-.5)*2;return Number.isInteger(a)&&Number.isInteger(b)&&Number.isInteger(c)?Math.round(v):v};
+const needAcc=lv=>70+lv,needWords=(lv,sec)=>Math.max(1,Math.round(sec/60*(3+lv*.45)));
+const hid=v=>{const s=typeof v==='string'?v:JSON.stringify(v);let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0};
+let seen=null,saveT=0;
+function deck(list){let prev;return()=>{
+  if(!seen)seen=new Set(DB.seen);
+  let free=list.filter(x=>!seen.has(hid(x)));
+  if(!free.length){list.forEach(x=>seen.delete(hid(x)));free=list.length>1?list.filter(x=>x!==prev):list.slice()}
+  prev=pick(free);seen.add(hid(prev));
+  if(!saveT)saveT=setTimeout(()=>{saveT=0;DB.seen=[...seen].slice(-6000);seen=new Set(DB.seen);save()},800);
+  return prev}}
 class Run{
   constructor(def){
     Object.assign(this,{def,lang:def.lang||DB.lang,lv:level,d:tier(level),t:0,typeMs:0,score:0,correct:0,wrong:0,total:0,good:0,combo:0,best:0,paused:false,over:false,cur:null,timers:[],frames:[],prog:null});
     this.limit=def.time?scale(level,...def.time):0;this.st=$('maStage');this.inp=$('maInput');
-    this.wordDeck=deck(BANK[this.lang][this.d]);
+    this.wordDeck=deck(levelPool(this.lang,this.lv));
+    this.baseLimit=this.limit;this.frozen=0;this.dbl=0;this.shield=0;this.powers=[];
   }
   get en(){return this.lang==='en'}
   L(b,e){return this.en?e:b}
@@ -1414,7 +1532,7 @@ class Run{
   html(h){this.st.innerHTML=h}
   q(s){return this.st.querySelector(s)}
   say(text,kind){const m=$('maMsg');m.textContent=text||'';m.className='ma-msg '+(kind||'')}
-  add(n){this.score=Math.max(0,this.score+Math.round(n))}
+  add(n){if(n>0&&this.t<this.dbl)n*=2;if(n>0&&this.lv%5===0)n*=1.5;const was=this.score;if(fx&&n>0&&Math.round(n))popScore(Math.round(n));this.score=Math.max(0,this.score+Math.round(n))}
   progress(v){this.prog=Math.max(0,Math.min(1,v))}
   after(sec,fn){const t={at:this.t+sec*1000,fn};this.timers.push(t);return t}
   cancel(t){this.timers=this.timers.filter(x=>x!==t)}
@@ -1462,11 +1580,13 @@ class Run{
     this.inp.value='';
     if(hit!==undefined){
       this.record(t,hit);this.correct++;this.combo++;this.best=Math.max(this.best,this.combo);
-      if(scene)scene.good();
+      if(scene)scene.good();celebrate(this,hit);
+      if(this.combo%5===0&&this.powers.length<3){this.powers.push(pick(Object.keys(POWER)));AU.sfx('power');showPowers(this)}
       this.say(pick(this.L(['দারুণ!','সঠিক!','চমৎকার!'],['Great!','Correct!','Nice!'])),'good');
       if(c.ok)c.ok(hit,t);else this.add(10);
     }else{
-      this.record(t,c.free?'':this.nearest(t));this.wrong++;this.combo=0;
+      if(this.shield){this.shield=0;this.inp.value='';this.say('🛡️ ঢাল আপনাকে বাঁচাল!','good');showPowers(this);this.paint();return}
+      this.record(t,c.free?'':this.nearest(t));AU.sfx('bad');if(fx)fx.shards(stageW()/2,60,9,0);this.wrong++;this.combo=0;
       this.say(this.L('মিলল না','Not a match'),'bad');if(scene)scene.bad();
       if(c.bad)c.bad(t);
     }
@@ -1476,6 +1596,7 @@ class Run{
   get wpm(){return this.good?Math.round(this.good/5/(Math.max(2000,this.typeMs)/60000)):0}
   advance(dt){
     if(this.paused||this.over)return;
+    if(this.frozen>0){this.frozen-=dt;if(this.cur)this.typeMs+=dt;this.hud();return}
     this.t+=dt;if(this.cur)this.typeMs+=dt;
     for(const tm of this.timers.slice()){if(this.over)return;if(this.t>=tm.at&&this.timers.includes(tm)){this.cancel(tm);tm.fn()}}
     for(const f of this.frames){if(this.over)return;f(dt/1000)}
@@ -1504,24 +1625,27 @@ const hearts=n=>'❤️'.repeat(Math.max(0,n))||'💔';
 function target(g,word,o,sel){const el=g.q(sel||'#maT');el.dataset.t=word;el.textContent=word;g.ask(Object.assign({a:word,raw:1},o))}
 /* উড়ন্ত/পড়ন্ত বস্তুর খেলা */
 function field(g,o){
-  let items=[],since=99;g.html((o.top||'')+'<div class="ma-field" id="maF"></div>');
+  let items=[],since=99,clock=0;g.html((o.top||'')+'<div class="ma-field" id="maF"></div>');
   const f=g.q('#maF');
   const api={items,
-    remove(it){it.el.remove();items.splice(items.indexOf(it),1)},
+    remove(it,popped){if(popped&&fx){const a=it.el.getBoundingClientRect(),b=$('maFx').getBoundingClientRect();fx.shards(a.left-b.left+a.width/2,a.top-b.top+a.height/2,14);fx.letters(it.w,a.left-b.left+a.width/2,a.top-b.top+a.height/2)}it.el.remove();items.splice(items.indexOf(it),1)},
     clear(){while(items.length)api.remove(items[0])},
     spawn(){let w,n=0;do w=g.word();while(items.some(i=>i.w===w)&&n++<9);
       const it={w,x:12+rnd(76),y:0,age:0,el:document.createElement('div')};it.el.className='ma-fly ma-pop';it.el.textContent=w;
       it.el.style.setProperty('--b',rnd(360));o.born(it,api);items.push(it);f.appendChild(it.el);api.place(it);sync()},
     place(it){it.el.style.left=it.x+'%';it.el.style.top=it.y+'%'}};
   const sync=()=>g.ask({a:items.filter(i=>!i.trap).map(i=>i.w),raw:1,
-    ok:w=>{const it=items.find(i=>norm(i.w).trim()===norm(w).trim());if(it){o.hit(it,api);if(items.includes(it))api.remove(it)}resync()},
+    ok:w=>{const it=items.find(i=>norm(i.w).trim()===norm(w).trim());if(it){o.hit(it,api);if(items.includes(it))api.remove(it,true)}resync()},
     bad:t=>{if(o.bad)o.bad(t,api);resync()}});
   const resync=()=>{const typed=g.inp.value;sync();g.inp.value=typed};
   api.resync=resync;
   g.frame(dt=>{
     since+=dt;if(since>=o.every()||!items.length){since=0;api.spawn()}
-    let changed=false;
-    for(const it of items.slice()){it.age+=dt;o.move(it,dt,api);api.place(it);if(o.gone(it)){api.remove(it);changed=true;if(o.lost)o.lost(it,api);if(g.over)return}}
+    let changed=false;clock+=dt;const wind=Math.sin(clock*.6)*1.6+Math.sin(clock*1.7)*.7;
+    /* শব্দ যেন একটার ওপর আরেকটা না পড়ে */
+    const axis=g.def.id===23?'y':'x';
+    for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(Math.abs(a.x-b.x)<22&&Math.abs(a.y-b.y)<11){const push=(a[axis]<b[axis]?-1:1)*dt*9;for(const[it,d]of[[a,push],[b,-push]]){if(axis==='y')it.y=Math.max(8,Math.min(90,it.y+d));else{it.x=Math.max(10,Math.min(86,it.x+d));if(it.base!==undefined)it.base=Math.max(10,Math.min(86,it.base+d))}}}}
+    for(const it of items.slice()){it.age+=dt;o.move(it,dt,api,wind);api.place(it);if(o.gone(it)){api.remove(it);changed=true;if(o.lost)o.lost(it,api);if(g.over)return}}
     if(changed){const keep=g.inp.value;sync();g.inp.value=keep}
   });
   sync();return api;
@@ -1539,6 +1663,31 @@ function quiz(g,list,o){
   };next();
 }
 
+/* ---------- বড় শব্দভান্ডার ---------- */
+const MORE={
+bn:S('অগ্রগতি অঙ্ক অঙ্কন অতিথি অধিকার অধ্যায় অনুভব অনুমতি অনুরোধ অনুষ্ঠান অন্তর অপেক্ষা অভিনয় অভিযান অভ্যাস অরণ্য অর্জন অলংকার অসীম আইন আখ আগুন আঙুল আঙিনা আচার আতা আদর আদা আনারস আপন আবহাওয়া আবিষ্কার আমড়া আয়োজন আরাম আলমারি আলপনা আশা আশ্রয় আসন আসর আহার ইচ্ছা ইট ইতিহাস ইলিশ ঈগল উঁচু উট উত্তর উৎসব উদার উদ্যান উপকার উপহার উপায় উপন্যাস ঋতু একতা ঐক্য ওজন ওষুধ কচু কচুরিপানা কঠিন কড়াই কথা কদম কপাল কবি কবিতা কমল কম্বল করলা কর্ম কলস কলেজ কল্পনা কষ্ট কাঁচি কাঁঠাল কাঁথা কাঠ কাঠুরে কামার কামরাঙা কারখানা কাশফুল কাহিনী কিনারা কিরণ কিশোর কুঁড়ি কুঁড়েঘর কুমার কুমড়া কুয়াশা কুল কুয়া কূল কৃষি কেন্দ্র কেল্লা কোকিল কোদাল কোমল কৌতূহল ক্ষমা ক্ষেত খই খবর খরা খাঁচা খাতা খাদ্য খাবার খামার খাল খুশি খেজুর খেয়া খেলনা খোকা খোঁজ গগন গঙ্গা গণিত গতি গন্ধ গম গর্ব গল্প গহনা গাঁদা গাজর গাড়ি গামছা গায়ক গিরি গুড় গুণ গুহা গৃহ গোলা গোলাপ গোয়াল গৌরব গ্রন্থ গ্রীষ্ম ঘটনা ঘণ্টা ঘনিষ্ঠ ঘরণী ঘাট ঘাম ঘি ঘুড়ি ঘুঘু ঘুম ঘূর্ণি চকচকে চটপটি চড়ুই চন্দন চপল চমক চরকা চরিত্র চর্চা চশমা চাকা চাকরি চাবি চামচ চারা চাল চাষি চিঠি চিড়া চিত্র চিন্তা চিনি চিরুনি চুড়ি চুলা চেতনা চেষ্টা চৈত্র চৌকাঠ ছড়া ছন্দ ছবি ছাগলছানা ছাত্র ছাত্রী ছায়া ছুটি ছুতার ছেলেবেলা ছোলা জগৎ জনতা জন্ম জবা জমি জয় জলপাই জাতি জাদুঘর জাল জাহাজ জিজ্ঞাসা জিরা জীবন জেলে জোনাকি জোয়ার জ্যোৎস্না ঝরনা ঝাউ ঝাড়ু ঝিঙে ঝিনুক ঝিল ঝুড়ি টগর টমেটো টিনের টিয়া টুপি টেবিল ঠিকানা ডাক ডাব ডালপালা ডালিম ডিঙি ডুমুর ঢাক ঢেউ ঢোল তবলা তরকারি তরঙ্গ তরণী তরুণ তর্ক তাঁত তাঁতি তারুণ্য তালপাতা তিতাস তিল তীর তুলসী তুলা তৃণ তেঁতুল তেল তৈরি তোতা ত্যাগ থালা থলে দই দক্ষিণ দড়ি দপ্তর দয়া দরবার দর্পণ দর্শক দল দাদা দাদি দান দালান দিগন্ত দিঘি দিনরাত দীপ দুপুর দুয়ার দূর দৃশ্য দৃষ্টি দেয়াল দেশ দোকান দোয়াত দোলনা ধন ধনিয়া ধনুক ধরণী ধর্ম ধান ধারা ধৈর্য ধোঁয়া ধ্বনি নকশা নগর নতুন ননী নবান্ন নরম নাগরদোলা নাটক নাতি নানা নানি নারিকেল নালা নিঝুম নিয়ম নির্মল নিশান নীড় নীতি নূপুর নেতা নোঙর ন্যায় পতাকা পথিক পদক পদ্ম পনির পরিচয় পরিশ্রম পরীক্ষা পলাশ পল্লি পশম পশ্চিম পাখা পাখি পাটি পাঠ পাঠশালা পাতিল পাথর পান্তা পাপড়ি পায়রা পালক পালকি পিঁপড়া পিয়ারা পিঠা পিতল পুকুর পুঁথি পুতুল পুরস্কার পূর্ণিমা পূর্ব পৃথিবী পেঁপে পেয়ারা পেশা পোশাক প্রকৃতি প্রজা প্রতিজ্ঞা প্রতিভা প্রদীপ প্রবাদ প্রভাত প্রান্তর প্রার্থনা প্রিয় প্রেরণা ফড়িং ফলন ফসল ফাগুন ফানুস ফিতা ফিঙে ফুটবল ফুলদানি ফেরি বক বকুল বটগাছ বড়শি বন্দর বন্যা বরই বরফ বরষা বর্ণ বর্ণমালা বলদ বসন্ত বস্তু বাঁধ বাঁশ বাঁশি বাক্য বাগধারা বাঙালি বাছুর বাটি বাণিজ্য বাতি বাদল বাদাম বাবুই বালতি বালুচর বাস্তব বাহন বিচার বিছানা বিজয় বিদ্যা বিধান বিনয় বিমান বিলাস বিশ্ব বিশ্রাম বিষয় বিস্ময় বীজ বীর বুলবুলি বৃক্ষ বৃদ্ধ বৃষ্টি বেগুন বেত বেতার বেদনা বেলি বেলুন বৈশাখ বৈঠা বোতল বোতাম ব্যবসা ব্যবহার ব্যাগ ভক্তি ভদ্র ভবন ভবঘুরে ভরসা ভাই ভাটিয়ালি ভান্ডার ভাবনা ভালোবাসা ভিত্তি ভুট্টা ভূমি ভোজ ভোর ভ্রমণ ভ্রমর মই মগজ মঙ্গল মঞ্চ মটর মণি মদিনা মধু মন মনন ময়দান ময়না মরিচ মরুভূমি মর্যাদা মশলা মশারি মহল মহান মহিমা মাঘ মাঝি মাটি মাতা মাদুর মাধুরী মানচিত্র মানবতা মামা মালা মালী মাস মিছিল মিতালি মিনার মিষ্টি মুকুট মুকুল মুক্তা মুগ্ধ মুড়ি মুদি মুলা মূল্য মৃদু মেলা মেহেদি মৈত্রী মোম মোমবাতি মোহনা মৌচাক মৌমাছি মৌসুম যত্ন যন্ত্র যব যাত্রা যুক্তি যুগ যুবক রং রংধনু রক্ত রচনা রজনীগন্ধা রথ রবি রশি রসগোল্লা রসায়ন রাখাল রাজহাঁস রানি রাশি রিকশা রুচি রুমাল রূপকথা রৌদ্র লজ্জা লতা লবঙ্গ লবণ লাউ লাঙল লাটিম লাঠি লালন লিচু লিপি লুঙ্গি লেখক লেখা লেবু লোকগীতি লোহা শক্তি শঙ্খ শরৎ শরবত শরীর শস্য শাক শাখা শান্তি শাপলা শালিক শাসন শিউলি শিকড় শিখর শিমুল শিল্প শিল্পী শিশির শিশু শীতল শুভ্র শৈশব শোভা শ্রম শ্রাবণ সংকল্প সংগ্রাম সংবাদ সংসার সকল সজনে সঞ্চয় সততা সত্য সন্ধান সন্ধ্যা সফল সবুজ সভা সময় সমাজ সমান সমুদ্র সম্পদ সম্মান সরল সরিষা সরোবর সহজ সাঁকো সাঁতার সাইকেল সাধনা সাফল্য সাম্য সারস সার্থক সাহায্য সাহিত্য সিঁড়ি সিন্দুক সীমানা সুখ সুতা সুন্দর সুপারি সুবাস সুর সুরমা সূচনা সূর্যমুখী সেবা সৈকত সৈনিক সোনা সোনালি সৌরভ স্তম্ভ স্থান স্নেহ স্মরণ স্মৃতি স্রোত স্বচ্ছ স্বদেশ স্বভাব স্বর্ণ স্বাদ হলুদ হাওর হাঁড়ি হাট হাতপাখা হাতুড়ি হাসনাহেনা হাসি হিজল হিম হিসাব হৃদয় হেমন্ত অঙ্গীকার অনুপ্রেরণা অনুসন্ধান অভিনন্দন অর্থনৈতিক আত্মনির্ভর আত্মত্যাগ আন্তরিকতা উত্তরাধিকার উদ্ভাবন উপলব্ধি কর্তব্যপরায়ণ কারিগরি কৃতিত্ব গণতন্ত্র গ্রন্থাগার চিত্রকলা জলবায়ু জাতীয়তা জীববৈচিত্র্য তথ্যপ্রযুক্তি তত্ত্বাবধান দূরদর্শিতা দৃষ্টিভঙ্গি ধারাবাহিক নিরপেক্ষতা ন্যায়পরায়ণ পরিচ্ছন্নতা পরিবহন পর্যটন পারস্পরিক পুনর্গঠন প্রজ্ঞাপন প্রতিনিধিত্ব প্রত্যাশা প্রাকৃতিক বাস্তবায়ন বিকেন্দ্রীকরণ বিশ্লেষণ বৈজ্ঞানিক ভ্রাতৃত্ববোধ মহাকাশযান মাতৃভাষা মূল্যবোধ রক্ষণাবেক্ষণ শিল্পায়ন সংবিধান সচেতনতা সমন্বয় সহমর্মিতা সার্বভৌমত্ব স্থাপত্য স্বাবলম্বী স্বেচ্ছাসেবক'),
+en:S('ant ape arc ash ask bag bay bee bow bud bun cab cap cot cow cub cue dam dew dim dot dry ear eel elf elm era fan fig fin fir fix fog fur gap gas gem gig gum gut hay hen hip hop hub hue hug hut icy ink inn ivy jar jaw jet job jog joy jug kit lab lad lap law lid lip log lot low mad mat mix mob mop mud mug nap net nod nut oak oar odd oil orb ore owe pad pal pan paw pea peg pet pie pin pit pod pot pub pun rag ram rap raw ray rib rid rim rip rod rot row rub rug rum rut sad sap saw sea set sew shy sip sir ski sob sod son sow soy spy sum tab tag tan tap tar tax tin tip toe ton top tow tub tug urn use vat vet vow wag war wax way wed wet wig win wit woe wok yak yam yap yaw yes yet yew zig zip able acid aged also area army away baby back bake ball band bank barn base bath bead beam bean bear beat bell belt bend best bike bill bird bite blue boat body boil bold bolt bone born boss both bowl bulk bull burn bush busy cafe cage cake calm camp card care cart case cash cave cell chat chef chin chip city clap clay clip club coal coat code coin cold comb cook cool cope copy cord core cork corn cost crab crew crop crow cube curl cute dark data dawn deal dear deck deep deer desk dial dice diet dish dive dock doll dome done dose dove down draw drew drip drop drum duck dull dune dusk dust duty each earn ease east easy echo edge else even ever evil exam exit face fact fade fail fair fall fame farm fast fate fear feed feel feet fell felt file fill film find fine fire firm five flag flat flew flip flow foam fold folk food foot ford fork form fort four free frog fuel full fund gain game gate gave gear gift girl give glad glow glue goal goat gold golf gone good gown grab gray grew grey grid grim grin grip grow gulf hail hair half hall halt hang hard harm harp hate have hawk head heal heap hear heat heel held helm help herb herd here hero hide high hike hill hint hire hold hole home hood hook hope horn hose host hour huge hull hunt hurt idea idle inch iron item jade jail jazz join joke jump june jury just keen keep kept kick kind king kiss knee knew knit knob knot know lace lack lady lake lamb land lane lark last late lava lawn lead leaf lean leap left lend lens less life lift like lily limb lime line link lion list live load loaf loan lock loft long look loom loop lord lose loss lost loud love luck lump lung made maid mail main make male mall malt many maple mare mark mask mass mast mate math meal mean meat meet melt memo mend menu mere mesh mild mile mill mind mine mint miss mist moat mode mold mole mood more moss most moth move much mule must myth nail name navy near neat neck need news next nice nine node noon norm nose note noun oath obey oval oven over pace pack page paid pail pain pair pale palm pant park part pass past path pave peak pear peel peer pick pier pile pill pine pink pint pipe plan play plea plot plow plug plum plus poem poet pole poll pond pony pool poor pope pork port pose post pour pray prey prop pull pulp pump pure push quit quiz race rack raft rage raid rail rake ramp rank rare rash rate read real reap rear reed reef reel rein rely rent rest rice rich ride ring riot ripe rise risk road roam roar robe rock rode role roll roof room root rope rose rosy rude ruin rule rush rust sack safe saga sage said sail sake sale salt same sand sane sang save scan scar seal seam seat seed seek seem seen self sell send sent shed shin shoe shop shot show shut sick side sift sigh sign silk sing sink site size skin skip slab slam slap sled slid slim slip slot slow slug snap snow soak soap soar sock soda sofa soft soil sold sole solo some song soon sore sort soul soup sour spin spot spur stab stag stay stem step stew stir stop stub stud suit sung sunk sure surf swan swap sway swim tail take tale talk tall tame tank tape task taxi team tear tell tend tent term test text than that thaw them then thin this thus tick tide tidy tied tier tile till tilt time tiny tire toad toil told toll tomb tone took tool tops torn toss tour town trap tray trek trim trio trip true tube tuck tuna tune turf turn twig twin type ugly undo unit upon urge used user vain vale vase vast veil vein verb very vest veto view vine void volt vote wade wage wail wait wake walk wall wand want ward warm warn warp wart wash wasp wave wavy weak wear weed week weep well went were west what when whim whip whom wick wide wife wild will wilt wind wine wing wink wipe wire wise wish with wolf wood wool word wore work worm worn wrap wren yard yarn yawn year yell yoga yoke your zeal zero zinc zone zoom abroad accept access across action active actual advice affect afford afraid agency agenda almost alpine always amount animal annual answer anyway appeal appear around arrive artist aspect assist assume attack attend author autumn avenue backup bamboo banner barely barrel basket beacon beauty became become before behind belief belong beside better beyond bishop bitter blanket blossom border borrow bottle bottom bounce branch breath breeze brick brief bright broken bronze bubble bucket budget buffalo bundle burden bureau button cabin cactus camera campus cancel candid canvas carbon career carpet carrot casual cattle caught cause cement center cereal chance change chapel charge cheese cherry choice choose chrome circle circus citizen client climate closet clover coffee collar colony column combine comfort common copper coral corner costume cotton county couple courage course cousin cradle crayon create credit crisis critic cruise crystal custom cycle damage dancer danger debate decade decent decide defend define degree delight deliver demand depend deploy deputy desert design desire detail detect device devote dialog differ digest dinner direct divide domain donate double dragon drawer driven during eagle early earth easily editor effort either eleven emerge empire employ enable endure energy engine enjoy enough ensure entire entry equal escape estate evolve exceed except excite excuse expand expect expert export expose extend fabric factor fairly falcon fallen family famous farmer fasten father faucet feather fellow female fender fierce figure filter finger finish fiscal fisher flavor flight floral flower fluent flying follow forest forget formal format fossil foster fourth freeze friend frozen fruit future gadget galaxy gallop garage garlic gather gaze gentle genuine ginger giraffe glacier glance global gloves golden gospel govern grain gravel ground growth guard guess guide guilty guitar habit hammer handle happen harbor hardly harvest hazard health heaven height helmet hidden holder hollow honest honey horizon hostel humble hunger hunter hurdle island jacket jaguar jersey jewel jigsaw jockey journal journey jungle junior kennel kernel kettle kidney kindle kitten knight ladder lagoon lantern laptop lately launch laundry lawyer leader league leather legacy legend lemon length lesson letter level liberty library license lighten likely limit linear liquid listen little lively lizard locate locket lonely lumber luxury machine magnet maiden mainly manage mango mantle manual marble margin marine market master matter meadow medium melody member memory mental mentor mercy merely merit method middle mighty mingle minute mirror mitten mobile modern modest moment monkey month mosaic mother motion motive mountain muffin murmur muscle museum mutual myself mystery napkin narrow nation native nature nearby nearly neatly needle nephew nickel nimble noble noodle normal notice notion novel number nurture object obtain occupy ocean office offset olive onion online oppose option orange orchard orchid origin orphan outfit output oxygen oyster paddle palace pantry papaya parade parcel pardon parent parrot partly pastry patent patrol patron pattern pause pebble pencil penguin people pepper period permit person phrase picnic pigeon pillow pilot pirate pistol planet plaster plastic plate player please pledge plenty pliers pocket poetry police policy polish polite pollen ponder poster potato pottery powder praise prayer prefer pretty prince prison profit prompt proper proud proven public puddle pulley pumpkin puppet purple pursue puzzle quaint quartz quench quest quiet quilt quiver rabbit raccoon racket radar radish raffle random ranger rapid rather rattle reason recall recent recipe record reduce reform refuse region regret reject relate relief remain remark remedy remind remote remove render renew repair repeat replay report rescue resist resort result retain retire return reveal review revise reward rhythm ribbon riddle ripple ritual river roast rocket rotate rubber rudder rugged ruler runway rustic saddle safari safety salad salmon sample sandal satisfy saucer savage scarce school science scissors scooter screen script sculpt search season second secret sector secure seldom select senior sensor sentry series sermon server settle shadow shelter shield shiver shovel shower shrimp shrink signal silent silver simple simply sincere singer sister sketch sleeve slender slogan smooth sneeze soccer social socket soften solemn solid solve sonnet sorrow source spare spark speech sphere spider spirit splash sponge spread spring sprout square squash stable stadium stamp staple starch stare statue status steady stereo sticky stitch stomach strain strand stream street stress strike string stripe stroke strong studio study sturdy submit subtle suburb sudden suffer sugar suggest summer summit sunset supply support surface survey suspect sustain swallow swamp switch symbol system tackle tailor talent tangle target tariff tassel tattoo teapot temple tenant tender tennis terrace thank theater theory thirst thorn thread threat thrill throat throne thrust thunder ticket timber timid tinker tissue toast toddler toilet tomato tongue tonight topple torch tortoise toward towel tower trace track trade traffic tragic trail train trait travel treat trend tribe trick trophy trouble trumpet trust tunnel turkey turtle twelve twenty twinkle twist typical umpire unable uncle under unfold unique unite unless unlock untie until update uphold upper upset urban urgent useful usher utmost vacant vacuum valley value vanish vapor variety various vault velvet vendor venture verbal verify verse vessel victim video village vintage violet violin virtue visible vision visit visual vital vivid vocal voice volume voyage waffle wagon waist walnut walrus wander wardrobe warmth warrior wealth weapon weather weave wedding weekend weight welcome welfare whale wheat wheel whether whisker whisper whistle wicker widely widow width willow window winner winter wisdom within witness wizard wonder wooden woolen worker worship worthy wreath wrench wrestle wrinkle writer yearly yellow yogurt yonder youth zealous zenith zipper zodiac achievement acknowledge acquaintance admiration agriculture ambassador appreciate architecture arrangement atmosphere astronomy attendance background basketball beginning beneficial biography birthplace brilliant broadcast butterfly calculator capability celebration certificate champion character chemistry chocolate cinnamon classroom collection commitment committee community companion comparison competition completely composition concentrate conclusion confidence connection conservation considerate consistent construction contribute convenient conversation cooperation courageous creativity curiosity curriculum dedication definition delicious democracy demonstrate department dependable description destination determination development dictionary difference difficulty direction disappear discipline discovery discussion distribution earthquake ecosystem education efficiency electricity elementary encouragement encyclopedia endurance engineering entertainment enthusiasm environment equipment especially establish everything examination excellence excitement experience experiment explanation expression extraordinary fascinating festival fingerprint firefly flexibility foundation friendship furniture generosity geography government gratitude greenhouse handwriting harmonious helicopter hemisphere heritage history honorable horizontal hospitality humanity hurricane identity illustration imagination immediately importance impression improvement independence individual information innovation inspiration instruction instrument intelligence interesting international introduction invention investigate invitation journalism kindergarten laboratory lighthouse literature magnificent maintenance management manufacture mathematics measurement mechanical meditation membership meteorology microscope millennium miscellaneous motivation motorcycle multiplication mushroom navigation necessary neighborhood newsletter notebook observation occupation opposition orchestra ordinary organization originality outstanding parliament participate particular partnership passenger patience peacefully performance permission perseverance personality perspective phenomenon philosophy photograph pineapple playground population possibility precaution preparation presentation preservation prevention principle production profession programming promotion pronunciation protection publication punctuality qualification questionnaire rainforest reasonable recognition recommendation recreation reflection refreshment refrigerator relationship remarkable renewable reputation requirement resolution resourceful responsibility restaurant revolution satellite satisfaction scholarship scientific sculpture selection significant similarity simplicity sincerity situation skyscraper solidarity spectacular stationery statistics strawberry structure submarine subsequent successful suggestion sunflower supervision sustainable sympathetic technician technology telescope television temperature thermometer thoughtful thunderstorm tournament tradition transformation translation transparent transportation treasure tremendous triangle tropical typewriter ultimately understanding unforgettable university vaccination valuable vegetation ventilation versatile vocabulary volunteer waterfall watermelon wilderness wonderful workmanship yesterday')};
+for(const l of['bn','en'])for(const w of new Set(MORE[l])){if(BANK[l].some(t=>t.includes(w)))continue;const n=l==='bn'?clusters(w).length:w.length;BANK[l][l==='bn'?(n<=2?0:n===3?1:2):(n<=4?0:n<=7?1:2)].push(w)}
+/* কঠিনতা অনুযায়ী সাজানো পুরো ভান্ডার: লেভেল যত বাড়ে, পরিসর তত লম্বা শব্দের দিকে সরে */
+const SORTED={};
+for(const l of['bn','en']){const len=w=>l==='bn'?clusters(w).length:w.length;SORTED[l]=[...new Set(BANK[l].flat())].map(w=>[len(w)+Math.random()*.9,w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+const levelPool=(l,lv)=>{const a=SORTED[l],n=Math.round(a.length*.4),s=Math.round((a.length-n)*(lv-1)/19);return a.slice(s,s+n)};
+
+/* ---------- নতুন নতুন বাক্য: কর্তা × সময় × স্থান × কাজ ---------- */
+const FRAG={bn:[['রিমা','করিম','মিতু','রাফি','আমার বোন','ছোট ছেলেটি','পাশের বাড়ির মেয়েটি','সুমন','তানিয়া','নাবিল','ক্লাসের বন্ধুটি','আমাদের অতিথি'],['সকালে','দুপুরে','বিকেলে','সন্ধ্যায়','ছুটির দিনে','প্রতিদিন','বর্ষার দিনে','শীতের ভোরে'],['বাগানে বসে','নদীর ধারে','বারান্দায়','গ্রন্থাগারে','স্কুলের মাঠে','গাছের নিচে','নিজের ঘরে','ছাদে দাঁড়িয়ে','উঠানের কোণে'],['বই পড়ে','ছবি আঁকে','গান গায়','গল্প শোনে','চিঠি লেখে','ঘুড়ি ওড়ায়','ফুল তোলে','পাখি দেখে','কবিতা আবৃত্তি করে','অঙ্ক কষে','বাঁশি বাজায়','টাইপিং অনুশীলন করে']],
+en:[['Rima','Karim','My sister','The little boy','Our guest','A young painter','The new student','My neighbour','The old farmer','Her cousin'],['reads a story','draws a map','sings a song','writes a letter','flies a kite','waters the plants','counts the stars','practises typing','feeds the birds','solves a puzzle','plays the flute','packs a small bag'],['in the garden','beside the river','on the balcony','in the library','under a mango tree','near the school','in a quiet room','on the rooftop','across the yard'],['every morning','at noon','before sunset','on holidays','after lunch','on rainy days','in winter','with great care']]};
+for(const l of['bn','en']){const f=FRAG[l],set=new Set(SENT[l]),size=set.size+400;while(set.size<size){const p=f.map(pick);set.add(p.join(' ')+(l==='bn'?'।':'.'))}SENT[l]=[...set]}
+/* অতিরিক্ত প্রশ্ন ও ধাঁধা */
+QZ.bd.push(['বাংলাদেশের জাতীয় পশু কী?','রয়েল বেঙ্গল টাইগার|বাঘ','National animal of Bangladesh?','Royal Bengal Tiger|tiger'],['জাতীয় বৃক্ষ কোনটি?','আমগাছ|আম','National tree of Bangladesh?','mango|mango tree'],['বিজয় দিবস কোন মাসে?','ডিসেম্বর','Victory Day is in which month?','December'],['স্বাধীনতা দিবস কোন মাসে?','মার্চ','Independence Day is in which month?','March'],['জাতীয় স্মৃতিসৌধ কোথায়?','সাভার','Where is the National Memorial?','Savar'],['বাংলাদেশের প্রধান সমুদ্রবন্দর?','চট্টগ্রাম','Main sea port of Bangladesh?','Chattogram|Chittagong'],['রেশমের জন্য বিখ্যাত শহর?','রাজশাহী','City famous for silk?','Rajshahi'],['জাতীয় খেলা কোনটি?','কাবাডি|হাডুডু','National game of Bangladesh?','kabaddi'],['পতাকার বৃত্তের রং কী?','লাল','Colour of the circle in the flag?','red'],['আন্তর্জাতিক মাতৃভাষা দিবস কোন মাসে?','ফেব্রুয়ারি','Month of International Mother Language Day?','February']);
+QZ.world.push(['চীনের রাজধানী? 🇨🇳','বেইজিং','Capital of China? 🇨🇳','Beijing'],['ভারতের রাজধানী? 🇮🇳','নয়াদিল্লি|দিল্লি','Capital of India? 🇮🇳','New Delhi|Delhi'],['রাশিয়ার রাজধানী? 🇷🇺','মস্কো','Capital of Russia? 🇷🇺','Moscow'],['যুক্তরাজ্যের রাজধানী? 🇬🇧','লন্ডন','Capital of the United Kingdom? 🇬🇧','London'],['তুরস্কের রাজধানী? 🇹🇷','আঙ্কারা','Capital of Turkey? 🇹🇷','Ankara'],['কানাডার রাজধানী? 🇨🇦','অটোয়া','Capital of Canada? 🇨🇦','Ottawa'],['অস্ট্রেলিয়ার রাজধানী? 🇦🇺','ক্যানবেরা','Capital of Australia? 🇦🇺','Canberra'],['মালয়েশিয়ার রাজধানী? 🇲🇾','কুয়ালালামপুর','Capital of Malaysia? 🇲🇾','Kuala Lumpur'],['কেনিয়ার রাজধানী? 🇰🇪','নাইরোবি','Capital of Kenya? 🇰🇪','Nairobi'],['স্পেনের রাজধানী? 🇪🇸','মাদ্রিদ','Capital of Spain? 🇪🇸','Madrid']);
+QZ.sci.push(['সূর্যের আলোয় ত্বকে কোন ভিটামিন তৈরি হয়?','ডি','Vitamin made by sunlight on skin?','D'],['বরফ কোন অবস্থার পানি?','কঠিন','Ice is water in which state?','solid'],['আলো না শব্দ, কোনটি দ্রুত?','আলো','Which is faster, light or sound?','light'],['মানুষের দেহে ফুসফুস কয়টি?','২|দুই','How many lungs does a human have?','2|two'],['লোহার রাসায়নিক প্রতীক?','Fe','Chemical symbol of iron?','Fe'],['সোনার রাসায়নিক প্রতীক?','Au','Chemical symbol of gold?','Au'],['পৃথিবীর উপগ্রহ কোনটি?','চাঁদ','Natural satellite of Earth?','Moon'],['সূর্যের সবচেয়ে কাছের গ্রহ?','বুধ','Closest planet to the Sun?','Mercury'],['উদ্ভিদের খাদ্য তৈরি হয় কোথায়?','পাতা|পাতায়','Where do plants make food?','leaf|leaves'],['তাপ মাপার যন্ত্রের নাম?','থার্মোমিটার','Instrument that measures temperature?','thermometer']);
+RID.bn=RID.bn.concat(P('চার পায়ে দাঁড়িয়ে থাকি, পিঠে বসাই লোক:চেয়ার;দাঁত আছে কিন্তু খায় না:চিরুনি|করাত;যতই টানো ততই ছোট:সিগারেট|মোমবাতি;জলে জন্ম জলে বাস, জল ছুঁলেই সর্বনাশ:লবণ;গলা আছে মাথা নেই:বোতল|কলসি;আকাশ থেকে পড়ে কিন্তু ব্যথা পায় না:বৃষ্টি;মুখ নেই তবু ডাকে, পা নেই তবু ঘোরে:বাতাস;সাত রঙের ধনুক, তীর নেই যার:রংধনু;আলো দিতে দিতে নিজে ক্ষয়ে যায়:মোমবাতি;রাতে আসে, দিনে পালায়, গায়ে কালো চাদর:অন্ধকার'));
+RID.en=RID.en.concat(P('I have teeth but never bite:comb|saw;I go up but never come down:age;I have one eye but cannot see:needle;The faster you run the harder to catch me:breath;I have legs but cannot walk:table|chair;I am full of holes but hold water:sponge;I speak without a mouth and answer when you call:echo;I am tall when young and short when old:candle;I have a face and two hands but no arms:clock;I follow you all day but vanish at night:shadow'));
+EMOJI.bn=EMOJI.bn.concat(P('🦁:সিংহ;🐄:গরু;🐐:ছাগল;🐒:বানর;🦚:ময়ূর;🍇:আঙুর;🥭:আম;🍉:তরমুজ;☀️:সূর্য;⭐:তারা;🔑:চাবি;✏️:পেন্সিল;🚌:বাস;🚢:জাহাজ;🔥:আগুন;👁️:চোখ;🌈:রংধনু;🐝:মৌমাছি;🦋:প্রজাপতি;👑:মুকুট'));
+EMOJI.en=EMOJI.en.concat(P('🦁:lion;🐄:cow;🐐:goat;🐒:monkey;🦚:peacock;🍇:grapes|grape;🥭:mango;🍉:watermelon;☀️:sun;⭐:star;🔑:key;✏️:pencil;🚌:bus;🚢:ship;🔥:fire;👁️:eye;🌈:rainbow;🐝:bee;🦋:butterfly;👑:crown'));
+ANT.bn=ANT.bn.concat(P('আগে:পরে|পিছে;অল্প:বেশি;কাছে:দূরে;ধনী:গরিব|দরিদ্র;বন্ধু:শত্রু;প্রশ্ন:উত্তর;জীবন:মৃত্যু;ভেতর:বাইরে;হাসি:কান্না;লাভ:ক্ষতি;উঁচু:নিচু;নরম:শক্ত;স্বাধীন:পরাধীন;সকাল:বিকাল|সন্ধ্যা'));
+ANT.en=ANT.en.concat(P('fast:slow;near:far;high:low;full:empty;wet:dry;old:new|young;first:last;push:pull;come:go;give:take;love:hate;soft:hard;clean:dirty;black:white'));
+
 /* ===== ১–১৫ বেসিক ===== */
 G('⚡','Typing Speed Challenge','নির্দিষ্ট সময়ে যত বেশি শব্দ','সারিতে আসা শব্দগুলো একে একে টাইপ করুন। লম্বা শব্দে বেশি পয়েন্ট।',{time:[90,60,45]},g=>{
   const q=[0,1,2,3,4].map(()=>g.word());
@@ -1546,7 +1695,7 @@ G('⚡','Typing Speed Challenge','নির্দিষ্ট সময়ে �
     target(g,q[0],{ok:w=>{g.add(cps(w).length*2);q.shift();q.push(g.word());next()},bad:()=>{q.shift();q.push(g.word());next()}})};next()});
 G('🌧️','Falling Words','পড়ন্ত শব্দ টাইপ করে সরান','শব্দ নিচে পৌঁছানোর আগেই টাইপ করুন। ৩টি শব্দ পড়ে গেলে খেলা শেষ।',{time:[90,90,90]},g=>{
   let lives=3;const top=()=>g.q('#maL')&&(g.q('#maL').textContent=hearts(lives));
-  field(g,{top:'<div id="maL">❤️❤️❤️</div>',every:()=>g.by(3.2,2.5,1.9),born:it=>it.y=4,move:(it,dt)=>it.y+=dt*g.by(8,11,15),gone:it=>it.y>95,
+  field(g,{top:'<div id="maL">❤️❤️❤️</div>',every:()=>g.by(3.2,2.5,1.9),born:it=>{it.y=4;it.v=g.by(6,8,11);it.base=it.x},move:(it,dt,a,wind)=>{it.v+=dt*g.by(.5,.8,1.1);it.y+=dt*it.v;it.x=it.base+wind*2+Math.sin(it.age*2)*2;it.el.style.transform='translate(-50%,-50%) rotate('+Math.sin(it.age*2)*6+'deg)'},gone:it=>it.y>95,
     hit:it=>g.add(10+cps(it.w).length),lost:()=>{lives--;top();if(!lives)g.end(false,'শব্দগুলো মাটিতে পড়ে গেছে!')}})});
 G('🏎️','Typing Race','দুই প্রতিদ্বন্দ্বীর আগে ফিনিশ লাইনে যান','প্রতিটি সঠিক অক্ষরে আপনার গাড়ি এগোয়, ভুল শব্দে থমকে যায়। বট গাড়ি থামে না।',{},g=>{
   const goal=g.by(80,120,160),bots=[g.by(.8,1.4,2.2),g.by(1.1,1.9,2.8)],pos=[0,0,0];let stall=0;
@@ -1567,13 +1716,13 @@ G('💣','Word Bomb','ফিউজ পোড়ার আগেই শব্দ 
   g.frame(dt=>{left-=dt;setW(g,'fu',left/full);if(left<=0){lives--;g.q('#maL').textContent=hearts(lives);g.say('💥 বিস্ফোরণ!','bad');g.combo=0;if(!lives)return g.end(false,'সব জীবন শেষ!');next()}});next()});
 G('🎈','Balloon Pop','উড়ন্ত বেলুন ফাটান','বেলুনের শব্দ টাইপ করলে ফেটে যাবে। 🌟 সোনালি বেলুনে তিনগুণ পয়েন্ট, তবে সেটি দ্রুত ওড়ে।',{time:[75,60,50]},g=>{
   field(g,{every:()=>g.by(2.6,2,1.5),born:it=>{it.y=100;it.gold=Math.random()<.15;it.base=it.x;it.el.textContent=(it.gold?'🌟 ':'🎈 ')+it.w;it.el.style.borderRadius='50% 50% 45% 45%';it.el.style.padding='14px 14px'},
-    move:(it,dt)=>{it.y-=dt*g.by(9,12,16)*(it.gold?1.6:1);it.x=it.base+Math.sin(it.age*1.6)*5},gone:it=>it.y<4,hit:it=>g.add(it.gold?30:10)})});
+    move:(it,dt,a,wind)=>{const lift=g.by(9,12,16)*(it.gold?1.6:1);it.v=(it.v||2)+(lift-(it.v||2))*dt*1.6;it.y-=dt*it.v;it.base=Math.max(10,Math.min(86,it.base+wind*dt*1.5));it.x=it.base+Math.sin(it.age*1.6)*4;it.el.style.transform='translate(-50%,-50%) rotate('+(wind*3+Math.sin(it.age*1.6)*5)+'deg)'},gone:it=>it.y<4,hit:it=>g.add(it.gold?30:10)})});
 G('🥷','Typing Ninja','ফল কাটুন, বোমা ছোঁবেন না','লাফিয়ে ওঠা ফলের শব্দ টাইপ করুন। 💣 চিহ্নিত শব্দ টাইপ করলে একটি জীবন যাবে। লক্ষ্য পূরণ করুন।',{},g=>{
   let lives=3,cut=0;const goal=g.by(12,18,24);
   const head=()=>{const e=g.q('#maL');if(e)e.textContent=hearts(lives)+'  🎯 '+bn(cut)+'/'+bn(goal);g.progress(cut/goal)};
   field(g,{top:'<div id="maL"></div>',every:()=>g.by(2.5,1.9,1.5),
     born:it=>{it.trap=Math.random()<g.by(.12,.2,.28);it.el.textContent=(it.trap?'💣 ':pick(['🍉 ','🍍 ','🥭 ','🍎 ']))+it.w;if(it.trap)it.el.style.borderColor='#e5383b';it.dir=it.x<50?1:-1},
-    move:it=>{const d=g.by(8,6.5,5.2);it.y=100-Math.sin(Math.PI*Math.min(1,it.age/d))*82;it.x+=it.dir*.04},gone:it=>it.age>g.by(8,6.5,5.2),
+    move:(it,dt)=>{const d=g.by(8,6.5,5.2),grav=8*82/(d*d),v0=grav*d/2;it.y=100-(v0*it.age-grav*it.age*it.age/2);it.x+=it.dir*dt*2.2;it.el.style.transform='translate(-50%,-50%) rotate('+it.dir*Math.sin(it.age*1.8)*14+'deg)'},gone:it=>it.age>g.by(8,6.5,5.2),
     hit:()=>{cut++;g.add(12);head();if(cut>=goal)g.end(true,'লক্ষ্য সম্পন্ন, নিনজা!')},
     bad:(t,api)=>{const b=api.items.find(i=>i.trap&&norm(i.w)===t);if(b){api.remove(b);lives--;head();g.say('💥 বোমা!','bad');if(!lives)g.end(false,'বোমায় আহত নিনজা!')}}});head()});
 G('🧠','Memory Typing','দেখুন, মনে রাখুন, লিখুন','কয়েক সেকেন্ড শব্দ দেখা যাবে, তারপর লুকাবে। যেকোনো ক্রমে সব লিখুন। প্রতি রাউন্ডে শব্দ বাড়বে।',{},g=>{
@@ -1779,13 +1928,15 @@ G('🔗','Word Chain','কম্পিউটারের সঙ্গে শব�
   const letters=w=>w.normalize('NFC').match(g.en?/[a-z]/gi:/[\u0985-\u09B9\u09CE\u09DC-\u09DF]\u09BC?/g)||[''];
   const first=w=>letters(w)[0],tail=w=>{const l=letters(w),x=l[l.length-1];return x==='\u09CE'?'\u09A4':x};
   const used=new Set(),chain=[];
-  const can=ch=>dict.filter(w=>!used.has(w)&&first(w)===ch);
-  const start=()=>{const free=dict.filter(w=>!used.has(w)),good=free.filter(w=>can(tail(w)).some(x=>x!==w));if(!good.length)return null;const w=pick(good);used.add(w);chain.push('🤖 '+w);return w};
+  /* প্রথম অক্ষর ও বানান অনুযায়ী আগেই সূচি — বড় ভান্ডারেও দ্রুত */
+  const byFirst=new Map(),byNorm=new Map();for(const w of dict){const f=first(w);(byFirst.get(f)||byFirst.set(f,[]).get(f)).push(w);byNorm.set(norm(w),w)}
+  const can=ch=>(byFirst.get(ch)||[]).filter(w=>!used.has(w));
+  const start=()=>{const free=shuffle(dict),w=free.find(w=>!used.has(w)&&(byFirst.get(tail(w))||[]).some(x=>x!==w&&!used.has(x)));if(!w)return null;used.add(w);chain.push('🤖 '+w);return w};
   /* শব্দ ফুরালে খেলা শেষ */
   const fresh=()=>{const w=start();if(w===null){g.end(true,'অভিধানের শব্দ ফুরিয়ে গেছে, আপনি জয়ী!');return false}need=tail(w);return true};
   let need;const draw=()=>g.html('<div class="ma-sub">এই অক্ষর দিয়ে শুরু করুন</div><div class="ma-word">'+need+'</div><div class="ma-row">'+chain.slice(-8).map(w=>'<span class="ma-chip">'+w+'</span>').join('')+'</div><button type="button" class="ma-btn" data-pick="s">⏭ আটকে গেছি (−১০)</button><div class="ma-sub">উদাহরণ অভিধানে '+bn(can(need).length)+'টি শব্দ বাকি</div>');
   const turn=()=>{draw();g.q('[data-pick]').onclick=()=>{g.add(-10);if(!fresh())return;turn();g.inp.focus()};
-    g.ask({a:[],free:t=>first(t)===need&&!used.has(t)&&dict.some(w=>norm(w)===t),ok:(h,t)=>{const w=dict.find(x=>norm(x)===t);used.add(w);chain.push('🧑 '+w);g.add(10+cps(w).length);const opts=can(tail(w));
+    g.ask({a:[],free:t=>first(t)===need&&!used.has(t)&&byNorm.has(t),ok:(h,t)=>{const w=byNorm.get(t);used.add(w);chain.push('🧑 '+w);g.add(10+cps(w).length);const opts=can(tail(w));
         if(opts.length){const r=pick(opts);used.add(r);chain.push('🤖 '+r);need=tail(r)}else if(!fresh())return;if(!can(need).length&&!fresh())return;g.progress(chain.length/30);turn()},
       bad:t=>g.say(first(t)!==need?'“'+need+'” দিয়ে শুরু হতে হবে':used.has(t)?'আগেই ব্যবহৃত':'গেমের অভিধানে নেই','bad')})};
   if(fresh())turn()});
@@ -1926,8 +2077,7 @@ G('🖌️','Typing Painter','রঙের নাম লিখে ছবি র�
     g.html('<svg viewBox="0 0 200 130" style="width:100%;max-width:380px;background:#fff;border-radius:12px">'+parts.map((p,k)=>p[1].replace('/>',' fill="'+(k<i?COLORS[p[2]][2]:'#eee')+'" stroke="'+(k===i?'#000':'#aaa')+'" stroke-width="'+(k===i?3:1)+'"'+(k===i?' stroke-dasharray="5 3"':'')+'/>')).join('')+'</svg><div class="ma-sub">'+parts[i][0]+' রাঙান: <b style="display:inline-block;width:22px;height:22px;vertical-align:middle;border-radius:50%;background:'+c[2]+'"></b> রঙটির নাম লিখুন</div>');
     g.ask({a:c[ix],raw:1,ok:()=>{i++;g.add(20);next()},bad:()=>{g.add(-5);g.say('রংটি আবার দেখুন','bad')}})};next()});
 /* শব্দ বাজানোর সহায়ক */
-let actx=null;
-const tone=(f,at,d,type)=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),v=actx.createGain(),t=actx.currentTime+(at||0);o.type=type||'sine';o.frequency.value=f;v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+(d||.2));o.connect(v);v.connect(actx.destination);o.start(t);o.stop(t+(d||.2))}catch(e){}};
+const tone=(f,at,d,type)=>AU.note(f,at,d,type);
 G('🥁','Rhythm Typing','তালে তালে জমা দিন','শব্দটি লিখে রাখুন, তারপর বৃত্ত জ্বলার মুহূর্তে Space বা Enter চাপুন। তালে মিললে Perfect।',{},g=>{
   const beat=g.by(2,1.5,1.1);let n=0,last=-1;
   g.html('<div id="bt" style="width:74px;height:74px;border-radius:50%;margin:auto;background:var(--a-line)"></div><div class="ma-sub" id="jd">বৃত্ত জ্বললে Space/Enter</div><div class="ma-word" id="maT"></div>');
@@ -2100,34 +2250,50 @@ G('🪐','Typing Planet','আট গ্রহ, আট রকম মহাকর�
 /* ---------- ড্যাশবোর্ড, প্লেয়ার, অর্জন ---------- */
 const hub=$('mjArena'),promo=$('mjPromo');
 const play=document.createElement('div');play.id='mjPlay';play.hidden=true;play.setAttribute('role','dialog');play.setAttribute('aria-modal','true');
-play.innerHTML='<div class="ma-head"><b id="maName"></b><button type="button" class="ma-btn" id="maPause">⏸</button><button type="button" class="ma-btn" id="maRestart">↻</button><button type="button" class="ma-btn" id="maBack">✕ ড্যাশবোর্ড</button></div>'+
+play.innerHTML='<div class="ma-head"><b id="maName"></b><button type="button" class="ma-btn" id="maSfx" aria-label="সাউন্ড ইফেক্ট">🔊</button><button type="button" class="ma-btn" id="maMusic" aria-label="ব্যাকগ্রাউন্ড মিউজিক">🎵</button><button type="button" class="ma-btn" id="maPause">⏸</button><button type="button" class="ma-btn" id="maRestart">↻</button><button type="button" class="ma-btn" id="maBack" aria-label="ড্যাশবোর্ডে ফিরুন">✕</button></div>'+
  '<div class="ma-hud" id="maHud">'+['সময়','স্কোর','সঠিক','ভুল','নির্ভুলতা','WPM'].map(t=>'<div><b>০</b><small>'+t+'</small></div>').join('')+'</div><div class="ma-track"><i id="maProg"></i></div>'+
- '<canvas id="maScene" role="img"></canvas><div id="maStage"></div><div class="ma-msg" id="maMsg" aria-live="polite"></div>'+
+ '<canvas id="maScene" role="img"></canvas><div class="ma-wrap"><div id="maStage"></div><canvas id="maFx" aria-hidden="true"></canvas></div><div id="maPowers"></div><div class="ma-msg" id="maMsg" aria-live="polite"></div>'+
  '<form id="maForm" autocomplete="off"><input id="maInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="এখানে টাইপ করুন" placeholder="এখানে টাইপ করুন…"><button type="submit" class="ma-btn main">জমা</button></form>';
 document.body.appendChild(play);
-scene=makeScene($('maScene'));
+scene=makeScene($('maScene'));fx=makePhysics($('maFx'));
+const POWER={freeze:['❄️','সময় থামান'],double:['⭐','দ্বিগুণ পয়েন্ট'],shield:['🛡️','ভুল থেকে ঢাল'],time:['⏱️','বাড়তি সময়']};
+const stageW=()=>$('maFx').clientWidth||360;
+const spot=()=>{const s=$('maStage'),e=s.querySelector('[data-t],#maT,.ma-word')||s,a=e.getBoundingClientRect(),b=s.getBoundingClientRect();return[a.left-b.left+a.width/2,Math.min(b.height-20,Math.max(20,a.top-b.top+Math.min(a.height,80)/2))]};
+function popScore(n){const[x,y]=spot();fx.score('+'+bn(n),x+60-rnd(120),y)}
+function celebrate(g,hit){const[x,y]=spot(),id=g.def.id;
+  if(id===6){AU.sfx('pop');fx.shards(x,y,18)}else if(id===5||id===7){AU.sfx('boom');fx.shards(x,y,22,25)}else if([23,76,93].includes(id))AU.sfx('shoot');else if([74,94,2].includes(id))AU.sfx('splash');
+  AU.sfx('good',g.combo);fx.letters(String(hit).split(' ')[0],x,y);if(g.combo>2)fx.score('🔥×'+bn(g.combo),x,y+26,'#fb923c')}
+function showPowers(g){const el=$('maPowers');el.innerHTML=g&&!g.over?g.powers.map((p,i)=>'<button type="button" class="ma-btn" data-power="'+i+'">'+POWER[p][0]+' '+POWER[p][1]+'</button>').join('')+(g.shield?'<span class="ma-chip">🛡️ চালু</span>':''):''}
+$('maPowers').onclick=e=>{const b=e.target.closest('[data-power]');if(!b||!run||run.over||run.paused)return;const g=run,p=g.powers.splice(+b.dataset.power,1)[0];
+  if(p==='freeze'){g.frozen=5000;g.say('❄️ ৫ সেকেন্ড সময় থেমে আছে','good')}if(p==='double'){g.dbl=g.t+10000;g.say('⭐ ১০ সেকেন্ড দ্বিগুণ পয়েন্ট','good')}if(p==='shield'){g.shield=1;g.say('🛡️ পরের ভুল মাফ','good')}
+  if(p==='time'){if(g.limit){g.limit+=8;g.say('⏱️ ৮ সেকেন্ড বাড়ল','good')}else{g.frozen=4000;g.say('⏱️ ৪ সেকেন্ড বিরাম','good')}}
+  AU.sfx('power');showPowers(g);g.inp.focus()};
+const soundUi=()=>{$('maSfx').textContent=DB.sfx?'🔊':'🔇';$('maMusic').textContent='🎵';$('maMusic').style.opacity=DB.music?1:.35;$('maSfx').setAttribute('aria-pressed',DB.sfx);$('maMusic').setAttribute('aria-pressed',DB.music)};
+$('maSfx').onclick=()=>{DB.sfx=!DB.sfx;save();soundUi();if(run&&!run.over)run.inp.focus()};
+$('maMusic').onclick=()=>{DB.music=!DB.music;save();soundUi();if(DB.music&&run&&!run.over&&!run.paused)AU.music(SCENES[run.def.id-1][0]);else AU.stop();if(run&&!run.over)run.inp.focus()};
+$('maInput').addEventListener('keydown',()=>AU.sfx('key'));
 const ACH=[['first','🎮 First Game Completed',()=>DB.played>=1],['speed','⚡ Speed Master (৪০ WPM)',()=>DB.bestWpm>=40],['acc','🎯 Accuracy Master (১০টি গেমে গড় ৯৫%)',()=>DB.accN>=10&&DB.accSum/DB.accN>=95],['ten','🔟 10 Games Completed',()=>DB.played>=10],['fifty','🏅 50 Games Completed',()=>DB.played>=50],['pts','💰 1000 Points Earned',()=>DB.total>=1000],['perfect','💎 Perfect Typing',()=>DB.perfect],['daily','👑 Daily Champion',()=>Object.keys(DB.days).length>0]];
 function toast(text,delay){setTimeout(()=>{const t=document.createElement('div');t.className='ma-toast';t.setAttribute('role','status');t.textContent=text;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)},delay||0)}
 function panel(html){const s=$('maStage');s.innerHTML='<div class="ma-panel">'+html+'</div>';s.scrollTop=0}
 function setPlaying(on){$('maForm').hidden=!on;$('maPause').hidden=!on;$('maHud').hidden=!on}
-function stop(){clearInterval(loop);loop=null;if(run)run.over=true;run=null;const i=$('maInput');i.value='';i.classList.remove('blind');$('maProg').style.width='0';$('maMsg').textContent='';$('maPause').textContent='⏸';$('maStage').style.visibility=''}
+function stop(){AU.stop();if(fx)fx.clear();showPowers(null);clearInterval(loop);loop=null;if(run)run.over=true;run=null;const i=$('maInput');i.value='';i.classList.remove('blind');$('maProg').style.width='0';$('maMsg').textContent='';$('maPause').textContent='⏸';$('maStage').style.visibility=''}
 function open(def){
   const top=DB.lv[def.id]||1;if(play.hidden||play.def!==def)level=top;
   if(play.hidden){opener=document.activeElement;history.pushState({mj:1},'');document.body.style.overflow='hidden'}
   stop();play.hidden=false;play.style.setProperty('--h',def.h);play.dataset.game=def.id;play.classList.toggle('dark',DB.theme==='dark');$('maName').textContent=def.icon+' '+def.name;setPlaying(false);fit();scene.set(def.id);
   const rec=DB.g[def.id];
-  panel('<div class="ic">'+def.icon+'</div><h3>'+def.name+'</h3><p>'+def.how+'</p><p>ভাষা: <b>'+((def.lang||DB.lang)==='en'?'English':'বাংলা (ইউনিকোড)')+'</b>'+(rec?' · সেরা স্কোর: <b>'+bn(rec.best)+'</b>':'')+'</p><div class="ma-levels">'+Array.from({length:10},(_,i)=>i+1).map(n=>'<button type="button" class="ma-btn '+(n===level?'on':'')+'" data-lv="'+n+'" '+(n>top?'disabled aria-label="লেভেল '+n+' বন্ধ"':'')+'>'+(n>top?'🔒':bn(n))+'</button>').join('')+'</div><p><b>লেভেল '+bn(level)+' ('+['সহজ','মাঝারি','কঠিন'][tier(level)]+')</b> · পাস করতে: জিততে হবে, নির্ভুলতা অন্তত '+bn(needAcc(level))+'%'+(def.time?' (পুরো সময় খেললে অন্তত '+bn(needWords(level,scale(level,...def.time)))+'টি সঠিক)':'')+'</p><button type="button" class="ma-btn main" id="maStart">▶ Start Game</button>');
+  panel('<div class="ic">'+def.icon+'</div><h3>'+def.name+'</h3><p>'+def.how+'</p><p>ভাষা: <b>'+((def.lang||DB.lang)==='en'?'English':'বাংলা (ইউনিকোড)')+'</b>'+(rec?' · সেরা স্কোর: <b>'+bn(rec.best)+'</b>':'')+'</p><div class="ma-levels">'+Array.from({length:MAXLV},(_,i)=>i+1).map(n=>'<button type="button" class="ma-btn '+(n===level?'on':'')+'" data-lv="'+n+'" '+(n>top?'disabled aria-label="লেভেল '+n+' বন্ধ"':'')+'>'+(n>top?'🔒':(n%5===0?'👹':'')+bn(n))+'<i>'+'★'.repeat((DB.stars[def.id]||{})[n]||0)+'</i></button>').join('')+'</div><p><b>লেভেল '+bn(level)+' ('+['সহজ','মাঝারি','কঠিন'][tier(level)]+')</b>'+(level%5===0?' · 👹 বস লেভেল: দেড়গুণ পয়েন্ট':'')+' · পাস করতে: জিততে হবে, নির্ভুলতা অন্তত '+bn(needAcc(level))+'%'+(def.time?' (পুরো সময় খেললে অন্তত '+bn(needWords(level,scale(level,...def.time)))+'টি সঠিক)':'')+'</p><button type="button" class="ma-btn main" id="maStart">▶ Start Game</button>');
   $('maStage').querySelectorAll('[data-lv]:not(:disabled)').forEach(b=>b.onclick=()=>{level=+b.dataset.lv;open(def)});
   $('maStart').onclick=()=>start(def);
   play.def=def;
 }
 function start(def){
   stop();setPlaying(true);play.def=def;scene.set(def.id);
-  run=new Run(def);run.inp.focus();def.run(run);run.hud();
+  run=new Run(def);scene.level(level);AU.unlock();AU.sfx('start');AU.music(SCENES[def.id-1][0]);run.inp.focus();def.run(run);run.hud();
   last=performance.now();loop=setInterval(()=>{const now=performance.now(),dt=Math.min(250,now-last);last=now;if(run)run.advance(dt)},50);
 }
 function pause(on){
-  if(!run||run.over)return;run.paused=on;$('maPause').textContent=on?'▶':'⏸';$('maInput').disabled=on;$('maStage').style.visibility=on?'hidden':'';
+  if(!run||run.over)return;run.paused=on;if(on)AU.stop();else AU.music(SCENES[run.def.id-1][0]);$('maPause').textContent=on?'▶':'⏸';$('maInput').disabled=on;$('maStage').style.visibility=on?'hidden':'';
   run.say(on?'বিরতি — চালু করতে ▶ চাপুন':'');if(!on)$('maInput').focus();
 }
 function close(fromPop){
@@ -2141,7 +2307,10 @@ function finish(g,win,msg){
   /* লেভেল পাস: জয় + নির্ভুলতা; সময় ফুরিয়ে শেষ হলে ন্যূনতম সঠিক সংখ্যাও */
   const byTime=g.limit&&g.t>=g.limit*1000,short=byTime&&g.correct<needWords(g.lv,g.limit);
   const passed=!!(win&&typed&&acc>=needAcc(g.lv)&&!short);
-  if(passed&&g.lv<10&&(DB.lv[def.id]||1)<=g.lv){DB.lv[def.id]=g.lv+1;save()}
+  const stars=passed?(!g.wrong&&acc>=98?3:acc>=needAcc(g.lv)+5?2:1):0;
+  if(stars){const st=DB.stars[def.id]||(DB.stars[def.id]={});st[g.lv]=Math.max(st[g.lv]||0,stars);save()}
+  AU.stop();AU.sfx(passed?'win':'lose');showPowers(null);if(passed)fx.confetti();
+  if(passed&&g.lv<MAXLV&&(DB.lv[def.id]||1)<=g.lv){DB.lv[def.id]=g.lv+1;save()}
   scene.win(passed);
   /* কিছু টাইপ না করা রাউন্ড হিসাবে ধরা হয় না */
   if(typed){
@@ -2154,7 +2323,7 @@ function finish(g,win,msg){
     save();
   }
   setPlaying(false);$('maMsg').textContent='';$('maStage').style.visibility='';
-  panel('<h3 class="ma-pop">'+(passed?'🏆 লেভেল '+bn(g.lv)+' পাস!':'🏁 Game Over')+'</h3><p>'+msg+'</p>'+(passed?'':'<p>লেভেল পাস হয়নি'+(win&&acc<needAcc(g.lv)?' — নির্ভুলতা অন্তত '+bn(needAcc(g.lv))+'% লাগবে':win&&short?' — অন্তত '+bn(needWords(g.lv,g.limit))+'টি সঠিক লাগবে':'')+'</p>')+'<div class="ma-stats">'+[['স্কোর',bn(g.score)],['সঠিক',bn(g.correct)],['ভুল',bn(g.wrong)],['নির্ভুলতা',typed?bn(acc)+'%':'—'],['WPM',bn(wpm)],['সময় (সে.)',bn(Math.round(g.t/1000))]].map(x=>'<div><b>'+x[1]+'</b><small>'+x[0]+'</small></div>').join('')+'</div>'+(typed&&record?'<p>🌟 নতুন ব্যক্তিগত রেকর্ড!</p>':'')+'<div class="ma-row">'+(passed&&g.lv<10?'<button type="button" class="ma-btn main" id="maNext">⏭ লেভেল '+bn(g.lv+1)+'</button>':'')+'<button type="button" class="ma-btn main" id="maAgain">↻ Play Again</button><button type="button" class="ma-btn" id="maHome">ড্যাশবোর্ডে ফিরুন</button></div>');
+  panel('<h3 class="ma-pop">'+(passed?'🏆 লেভেল '+bn(g.lv)+' পাস!':'🏁 Game Over')+'</h3>'+(passed?'<div class="ma-stars">'+[1,2,3].map(i=>'<span class="'+(i<=stars?'on':'')+'">★</span>').join('')+'</div>':'')+'<p>'+msg+'</p>'+(passed?'':'<p>লেভেল পাস হয়নি'+(win&&acc<needAcc(g.lv)?' — নির্ভুলতা অন্তত '+bn(needAcc(g.lv))+'% লাগবে':win&&short?' — অন্তত '+bn(needWords(g.lv,g.limit))+'টি সঠিক লাগবে':'')+'</p>')+'<div class="ma-stats">'+[['স্কোর',bn(g.score)],['সঠিক',bn(g.correct)],['ভুল',bn(g.wrong)],['নির্ভুলতা',typed?bn(acc)+'%':'—'],['WPM',bn(wpm)],['সময় (সে.)',bn(Math.round(g.t/1000))]].map(x=>'<div><b>'+x[1]+'</b><small>'+x[0]+'</small></div>').join('')+'</div>'+(typed&&record?'<p>🌟 নতুন ব্যক্তিগত রেকর্ড!</p>':'')+'<div class="ma-row">'+(passed&&g.lv<MAXLV?'<button type="button" class="ma-btn main" id="maNext">⏭ লেভেল '+bn(g.lv+1)+'</button>':'')+'<button type="button" class="ma-btn main" id="maAgain">↻ Play Again</button><button type="button" class="ma-btn" id="maHome">ড্যাশবোর্ডে ফিরুন</button></div>');
   $('maAgain').onclick=()=>start(def);if($('maNext'))$('maNext').onclick=()=>{level=g.lv+1;start(def)};$('maHome').onclick=()=>close();
 }
 let tab='all';
@@ -2198,7 +2367,7 @@ $('maRestart').onclick=()=>{$('maInput').disabled=false;start(play.def)};
 $('maBack').onclick=()=>close();
 window.addEventListener('popstate',()=>close(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!play.hidden)close()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&!run.over)pause(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)AU.stop();if(document.hidden&&run&&!run.over)pause(true)});
 /* মোবাইল কিবোর্ড খুললে খেলার পর্দা দৃশ্যমান অংশে রাখা */
 function fit(){const v=window.visualViewport;if(v){play.style.height=v.height+'px';play.style.top=v.offsetTop+'px';play.classList.toggle('short',v.height<540)}}
 if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
@@ -2207,7 +2376,7 @@ const old=$('typingGame');
 const sync=()=>{hub.hidden=promo.hidden=old.hidden};
 new MutationObserver(sync).observe(old,{attributes:true,attributeFilter:['hidden']});
 $('maJump').onclick=()=>hub.scrollIntoView({behavior:'smooth',block:'start'});
-theme();render();sync();
+soundUi();theme();render();sync();
 
 window.mjArena={GAMES,get run(){return run},get DB(){return DB}};
 })();
