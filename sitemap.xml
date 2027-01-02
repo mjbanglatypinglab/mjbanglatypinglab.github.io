@@ -1,7 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mjbanglatypinglab.github.io/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://mjbanglatypinglab.github.io/</loc></url>
+  <url><loc>https://mjbanglatypinglab.github.io/learn.html</loc></url>
+  <url><loc>https://mjbanglatypinglab.github.io/practice.html</loc></url>
+  <url><loc>https://mjbanglatypinglab.github.io/games.html</loc></url>
 </urlset>
