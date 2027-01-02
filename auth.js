@@ -19,5 +19,6 @@ window.mjAuth={KEYS,users,uid,user,
   write:(k,id,v)=>v===null?del.call(localStorage,key(k,id)):set.call(localStorage,key(k,id),v)};
 /* অন্য ট্যাবে প্রোফাইল বদলালে এই পেজ নতুন করে খোলা */
 addEventListener('storage',e=>{if(e.key==='mjSession')location.reload()});
-addEventListener('DOMContentLoaded',()=>{const a=document.getElementById('mjAccountBtn');if(a&&user){a.textContent='👤 '+user.name;a.classList.add('in')}});
+addEventListener('DOMContentLoaded',()=>{const a=document.getElementById('mjAccountBtn');if(a&&user){a.textContent='👤 '+user.name;a.classList.add('in')}
+  if(user&&user.cloud)document.querySelectorAll('div.footer').forEach(f=>{if(f.textContent.includes('কোনো সার্ভারে পাঠানো হয় না'))f.textContent='লগইন করা অবস্থায় আপনার রিপোর্ট ও অগ্রগতি আপনার অ্যাকাউন্টে অনলাইনে জমা থাকে।'});});
 })();

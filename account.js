@@ -25,9 +25,15 @@ $('ac-signup').onsubmit=async e=>{
   if(!id)return msg('সঠিক ইমেইল অথবা ১১ সংখ্যার মোবাইল নম্বর দিন।');
   if(p.length<6)return msg('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
   if(p!==$('suPass2').value)return msg('দুটি পাসওয়ার্ড মিলছে না।');
+  const cloud=window.mjCloud;
+  if(cloud){
+    msg('অ্যাকাউন্ট তৈরি হচ্ছে…',true);
+    try{await cloud.signup(id,p,name,$('suCopy').checked);location.reload()}catch(err){msg(cloud.friendly(err))}
+    return;
+  }
   if(!window.crypto||!crypto.subtle)return msg('এই ব্রাউজারে সাইন আপ করা যাচ্ছে না। https ঠিকানা থেকে খুলুন।');
   const users=A.users();
-  if(Object.values(users).some(u=>u.login===id))return msg('এই নম্বর বা ইমেইলে আগে থেকেই প্রোফাইল আছে। লগইন করুন।');
+  if(Object.values(users).some(u=>!u.cloud&&u.login===id))return msg('এই নম্বর বা ইমেইলে আগে থেকেই প্রোফাইল আছে। লগইন করুন।');
   const uid='u'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),salt=hex(crypto.getRandomValues(new Uint8Array(16)));
   msg('প্রোফাইল তৈরি হচ্ছে…',true);
   users[uid]={name,login:id,salt,hash:await hash(p,salt),created:Date.now()};
@@ -38,7 +44,17 @@ $('ac-signup').onsubmit=async e=>{
 };
 $('ac-login').onsubmit=async e=>{
   e.preventDefault();
-  const id=loginId($('liId').value),found=Object.entries(A.users()).find(([,u])=>u.login===id);
+  const cloud=window.mjCloud,cid=loginId($('liId').value);
+  if(cloud){
+    if(!cid)return msg('সঠিক ইমেইল অথবা ১১ সংখ্যার মোবাইল নম্বর দিন।');
+    msg('লগইন হচ্ছে…',true);
+    try{await cloud.login(cid,$('liPass').value);location.reload();return}
+    catch(err){
+      /* আগের শুধু-এই-ডিভাইসের প্রোফাইল থাকলে সেটি চেষ্টা করা */
+      if(!Object.values(A.users()).some(u=>!u.cloud&&u.login===cid))return msg(cloud.friendly(err));
+    }
+  }
+  const id=loginId($('liId').value),found=Object.entries(A.users()).find(([,u])=>!u.cloud&&u.login===id);
   if(found&&await hash($('liPass').value,found[1].salt)===found[1].hash){A.login(found[0]);location.reload()}
   else msg('নম্বর/ইমেইল বা পাসওয়ার্ড মিলছে না। প্রোফাইল অন্য ডিভাইসে বানালে এখানে পাওয়া যাবে না।');
 };
@@ -60,8 +76,20 @@ function show(){
   reports.slice(0,100).forEach(r=>{const tr=document.createElement('tr');[r.date||'—',r.title||'অনুশীলন',r.language==='bn'?'বাংলা':'ইংরেজি',bn(r.wpm??0),r.accuracy==null?'—':bn(r.accuracy)+'%'].forEach(t=>cell(tr,t));body.appendChild(tr)});
   $('acEmpty').hidden=!!reports.length;$('acTable').hidden=!reports.length;
 }
-$('acOut').onclick=()=>{A.logout();location.reload()};
-$('acDelete').onclick=()=>{
+$('acOut').onclick=async()=>{
+  if(A.user&&A.user.cloud){
+    if(!window.mjCloud)return alert('ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+    try{if(await window.mjCloud.logout())location.reload()}catch(e){alert(window.mjCloud.friendly(e))}
+  }else{A.logout();location.reload()}
+};
+$('acDelete').onclick=async()=>{
+  if(A.user&&A.user.cloud){
+    if(!window.mjCloud)return alert('ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+    const pass=prompt('অ্যাকাউন্ট ও অনলাইনের সব রিপোর্ট স্থায়ীভাবে মুছতে পাসওয়ার্ড লিখুন:');
+    if(!pass)return;
+    try{await window.mjCloud.remove(pass);location.reload()}catch(e){alert(window.mjCloud.friendly(e))}
+    return;
+  }
   if(!confirm('এই প্রোফাইল ও তার সব রিপোর্ট স্থায়ীভাবে মুছে যাবে। নিশ্চিত?'))return;
   const users=A.users();delete users[A.uid];A.KEYS.forEach(k=>A.write(k,A.uid,null));A.saveUsers(users);A.logout();location.reload();
 };
@@ -82,6 +110,19 @@ $('acImport').onchange=async e=>{
     items.forEach(([k,v])=>localStorage.setItem(k,v));location.reload();
   }catch(x){alert('ফাইলটি এই সাইটের সঠিক ব্যাকআপ নয়।')}
 };
+/* অনলাইন অ্যাকাউন্ট চালু থাকলে লেখা ও পাসওয়ার্ড ফেরত পাওয়ার বোতাম */
+function cloudUI(){
+  if(!window.mjCloud)return;
+  $('acNote').innerHTML='অ্যাকাউন্ট খুললে আপনার নাম, মোবাইল নম্বর বা ইমেইল, রিপোর্ট ও অগ্রগতি <b>Google Firebase</b>-এ জমা থাকে, তাই যেকোনো ডিভাইস থেকে লগইন করা যায়। গেস্ট হিসেবে চালালে কিছুই পাঠানো হয় না। মোবাইল নম্বরের অ্যাকাউন্টে পাসওয়ার্ড ভুলে গেলে ফিরে পাওয়া যাবে না।';
+  $('acForgot').hidden=false;
+  if(A.user&&!A.user.cloud)$('acSub').textContent+=' · এই প্রোফাইল শুধু এই ডিভাইসে আছে। অনলাইনে নিতে ব্যাকআপ নামিয়ে লগআউট করুন, নতুন করে সাইন আপ করে ব্যাকআপ ফেরত আনুন।';
+}
+$('acForgot').onclick=async()=>{
+  const id=loginId($('liId').value);
+  if(!id||!id.includes('@'))return msg('পাসওয়ার্ড বদলাতে উপরে আপনার ইমেইল লিখুন। মোবাইল নম্বরে এই সুবিধা নেই।');
+  try{await window.mjCloud.reset(id);msg('অ্যাকাউন্ট থাকলে ইমেইলে একটি লিংক যাবে। Spam ফোল্ডারও দেখুন।',true)}catch(e){msg(window.mjCloud.friendly(e))}
+};
+if(window.mjCloudReady)cloudUI();else addEventListener('mj-cloud',cloudUI);
 if(location.hash==='#signup')tab('signup');
 show();
 })();
